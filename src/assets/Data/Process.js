@@ -1,12 +1,12 @@
-import step1 from '../Images/Process/step1.jpg'
-import step2 from '../Images/Process/step2.jpg'
-import step3 from '../Images/Process/step3.jpg'
-import step4 from '../Images/Process/step4.jpg'
+import step1 from '../Images/Process/step1.webp'
+import step2 from '../Images/Process/step2.webp'
+import step3 from '../Images/Process/step3.webp'
+import step4 from '../Images/Process/step4.webp'
 
-import stethoscope3D from '../Images/process_3d_stethoscope.png'
-import heart3D from '../Images/organ_heart_3d.png'
-import capsules3D from '../Images/organ_medicine_capsules.png'
-import shield3D from '../Images/process_3d_shield.png'
+import stethoscope3D from '../Images/process_3d_stethoscope.webp'
+import heart3D from '../Images/organ_heart_3d.webp'
+import capsules3D from '../Images/organ_medicine_capsules.webp'
+import shield3D from '../Images/process_3d_shield.webp'
 
 export const processData = {
   title: 'Your Journey to Better Health',

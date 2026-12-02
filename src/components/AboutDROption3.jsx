@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { Activity, ShieldCheck, HeartPulse, Sparkles } from 'lucide-react'
-import drPhoto from '../assets/Images/dr_ronak_option3.jpg'
+import drPhoto from '../assets/Images/dr_ronak_option3.webp'
 import { openBookingModal } from './BookingModal'
 
 const EASE = [0.22, 1, 0.36, 1]
@@ -40,8 +40,8 @@ export default function AboutDROption3() {
         {/* ============================================================== */}
         {/* SECTION HEADER: Pill Badge + Playfair Serif Two-Tone Heading   */}
         {/* ============================================================== */}
-        <div className="text-center mx-auto mb-10 sm:mb-14 lg:mb-16">
-          {/* Eyebrow Pill Badge (exact style as About Doctor Option 1) */}
+        {/* <div className="text-center mx-auto mb-10 sm:mb-14 lg:mb-16">
+          
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -52,7 +52,7 @@ export default function AboutDROption3() {
             <span>About Doctor</span>
           </motion.div>
 
-          {/* Heading matching Option 1 editorial style */}
+       
           <motion.h2
             initial={{ opacity: 0, y: 18 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -63,7 +63,7 @@ export default function AboutDROption3() {
             Compassionate Care Guided by{' '}
             <span className="text-[#795744]">Decades of Experience.</span>
           </motion.h2>
-        </div>
+        </div> */}
 
         {/* Large Outer Container Card (Exact to Reference Image 3) */}
         <motion.div
@@ -132,19 +132,19 @@ export default function AboutDROption3() {
               {/* Eyebrow Pill Badge */}
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E7DECE] text-xs sm:text-sm font-semibold text-[#795744] mb-4 sm:mb-5 shadow-2xs w-fit">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#795744]" />
-                <span className="uppercase tracking-wider">About Doctor • Option 3</span>
+                <span className="uppercase tracking-wider">About Doctor</span>
               </div>
 
               {/* Headline */}
               <h2
-                className="font-serif text-3xl sm:text-4xl lg:text-[2.85rem] text-[#795744] font-normal tracking-tight leading-[1.18] mb-4 sm:mb-5"
+                className="font-serif text-3xl sm:text-4xl lg:text-[2.85rem] text-[#633b2c] font-normal tracking-tight leading-[1.18] mb-4 sm:mb-5"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
                 A clinic committed to your health
               </h2>
 
               {/* Subtitle Description */}
-              <p className="text-xs sm:text-sm lg:text-[15px] text-[#795744]/80 font-normal leading-relaxed mb-6 sm:mb-8">
+              <p className="text-base sm:text-xl lg:text-lg text-[#7a685d] font-normal leading-relaxed mb-6 sm:mb-8">
                 We believe lasting health starts with thorough understanding. Every consultation begins with a detailed evaluation, an accurate diagnosis, and personalized, science-backed care tailored to your unique condition.
               </p>
 
@@ -154,7 +154,7 @@ export default function AboutDROption3() {
                   <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#795744]/40 bg-white flex items-center justify-center text-[#795744] shrink-0 shadow-2xs">
                     <Activity className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.8]" />
                   </div>
-                  <span className="text-xs sm:text-sm lg:text-[15px] text-[#173653] font-medium">
+                  <span className="text-base sm:text-xl lg:text-lg text-[#7a685d] font-medium">
                     Advanced Science-Backed Treatment Methods
                   </span>
                 </div>
@@ -163,7 +163,7 @@ export default function AboutDROption3() {
                   <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#795744]/40 bg-white flex items-center justify-center text-[#795744] shrink-0 shadow-2xs">
                     <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.8]" />
                   </div>
-                  <span className="text-xs sm:text-sm lg:text-[15px] text-[#173653] font-medium">
+                  <span className="text-base sm:text-xl lg:text-lg text-[#7a685d] font-medium">
                     A highly skilled and certified critical care expert team
                   </span>
                 </div>
@@ -172,7 +172,7 @@ export default function AboutDROption3() {
                   <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#795744]/40 bg-white flex items-center justify-center text-[#795744] shrink-0 shadow-2xs">
                     <HeartPulse className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.8]" />
                   </div>
-                  <span className="text-xs sm:text-sm lg:text-[15px] text-[#173653] font-medium">
+                  <span className="text-base sm:text-xl lg:text-lg text-[#7a685d] font-medium">
                     Personalized care plans tailored to your specific health needs
                   </span>
                 </div>
@@ -183,7 +183,7 @@ export default function AboutDROption3() {
                 <button
                   type="button"
                   onClick={openBookingModal}
-                  className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#795744] hover:bg-[#634534] text-white text-xs sm:text-sm font-semibold tracking-wide shadow-xs transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
+                  className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#795744] hover:bg-[#634534] text-white text-sm sm:text-base lg:text-sm font-semibold tracking-wide shadow-xs transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
                 >
                   <Sparkles className="w-4 h-4" />
                   <span>Our Approach &amp; Consultation</span>

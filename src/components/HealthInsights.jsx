@@ -4,10 +4,10 @@ import { ArrowUpRight } from 'lucide-react'
 import { openBookingModal } from './BookingModal'
 
 // Clinical imagery
-import featuredPatientImg from '../assets/Images/hero_doctor_patient.jpg'
-import chestCareImg from '../assets/Images/Process/step2.jpg'
+import featuredPatientImg from '../assets/Images/hero_doctor_patient.webp'
+import chestCareImg from '../assets/Images/Process/step2.webp'
 import diabetesImg from '../assets/Images/Conditions/Diabetes.webp'
-import healthRecoveryImg from '../assets/Images/Process/step4.jpg'
+import healthRecoveryImg from '../assets/Images/Process/step4.webp'
 
 const EASE = [0.22, 1, 0.36, 1]
 

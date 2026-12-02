@@ -76,7 +76,7 @@ export default function AboutDROption2() {
               <p className="text-sm sm:text-lg text-[#795744] font-medium mt-2.5">
                 Consultant Physician &amp; Critical Care Specialist
               </p>
-              <p className="text-xs sm:text-lg text-[#173653]/70 font-medium mt-1">
+              <p className="text-sm sm:text-lg text-[#173653]/70 font-medium mt-1">
                 MBBS, M.D. Medicine • 10+ Years Experience
               </p>
             </div>
@@ -134,10 +134,10 @@ export default function AboutDROption2() {
           >
             {/* Bio Paragraph */}
             <div>
-              <p className="text-xs sm:text-sm lg:text-xl text-[#795744] font-normal leading-relaxed">
+              <p className="text-base sm:text-xl lg:text-lg text-[#795744] font-normal leading-relaxed">
                 Dr. Ronak Modi has over a decade of clinical experience, specializing in cardiology, diabetes, general medicine, and critical care. He focuses on individualized patient treatment in an attentive, calm environment and emphasizes thorough clinical evaluation, early preventive diagnostics, and continuous patient recovery.
               </p>
-              <p className="text-xs sm:text-sm lg:text-lg text-[#795744]/80 font-normal leading-relaxed mt-3.5">
+              <p className="text-base sm:text-xl lg:text-lg text-[#795744]/80 font-normal leading-relaxed mt-3.5">
                 Educated at B.J. Medical College &amp; V.S. Hospital, with extensive experience at Apollo and Civil Hospitals treating over 5,000+ ICU patients.
               </p>
             </div>

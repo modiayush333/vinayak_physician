@@ -48,7 +48,7 @@ function ServiceSlide({ item, index, gap, decorative = false }) {
         }
         className="absolute inset-0 h-full w-full object-cover transition duration-700 motion-reduce:transition-none lg:group-hover:scale-105"
         draggable={false}
-        loading={decorative || index > 0 ? 'lazy' : 'eager'}
+        loading="lazy"
         decoding="async"
       />
 

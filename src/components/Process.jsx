@@ -12,12 +12,12 @@ import { processData } from '../assets/Data/Process'
 import { openBookingModal } from './BookingModal'
 
 // Thematic clinical images for each expanded step's 3-photo showcase
-import step1 from '../assets/Images/Process/step1.jpg'
-import step2 from '../assets/Images/Process/step2.jpg'
-import step3 from '../assets/Images/Process/step3.jpg'
-import step4 from '../assets/Images/Process/step4.jpg'
+import step1 from '../assets/Images/Process/step1.webp'
+import step2 from '../assets/Images/Process/step2.webp'
+import step3 from '../assets/Images/Process/step3.webp'
+import step4 from '../assets/Images/Process/step4.webp'
 
-import heroDoctorPatient from '../assets/Images/hero_doctor_patient.jpg'
+import heroDoctorPatient from '../assets/Images/hero_doctor_patient.webp'
 import generalConsult from '../assets/Images/Conditions/GeneralConsultaion.webp'
 import echoImg from '../assets/Images/Facilites/Echo.webp'
 import ecgImg from '../assets/Images/Facilites/ECG.webp'
@@ -89,7 +89,7 @@ export default function Process() {
             initial={{ opacity: 0, y: 15 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.05, ease: EASE }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EFE7DC] border border-[#E7DECE] text-xs sm:text-sm font-semibold text-[#795744] mb-4 sm:mb-6 shadow-xs"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EFE7DC] border border-[#E7DECE] text-xs sm:text-lg lg:text-sm font-semibold text-[#795744] mb-4 sm:mb-6 shadow-xs"
           >
             <span className="w-2 h-2 rounded-full bg-[#A9C9E5]" />
             <span>Care Process</span>
@@ -108,7 +108,7 @@ export default function Process() {
           </motion.h2>
 
           {/* Subtitle */}
-          {subtitle && (
+          {/* {subtitle && (
             <motion.p
               initial={{ opacity: 0, y: 16 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -117,7 +117,7 @@ export default function Process() {
             >
               {subtitle}
             </motion.p>
-          )}
+          )} */}
         </div>
 
         {/* ============================================================== */}
@@ -139,11 +139,10 @@ export default function Process() {
                   delay: 0.1 * idx + 0.15,
                   ease: EASE,
                 }}
-                className={`w-full rounded-2xl sm:rounded-3xl border transition-all duration-300 overflow-hidden ${
-                  isExpanded
+                className={`w-full rounded-2xl sm:rounded-3xl border transition-all duration-300 overflow-hidden ${isExpanded
                     ? 'bg-[#F5EFEB] border-[#E7DECE] shadow-xs'
                     : 'bg-white hover:bg-[#F5EFEB]/50 border-[#E7DECE]'
-                }`}
+                  }`}
               >
                 {/* Accordion Card Header Row (Clickable) */}
                 <div
@@ -156,14 +155,13 @@ export default function Process() {
                       toggleStep(step.id)
                     }
                   }}
-                  className={`w-full text-left p-6 sm:p-8 lg:p-9 cursor-pointer select-none transition-colors ${
-                    isExpanded ? 'pb-4 sm:pb-6' : ''
-                  }`}
+                  className={`w-full text-left p-6 sm:p-8 lg:p-9 cursor-pointer select-none transition-colors ${isExpanded ? 'pb-4 sm:pb-6' : ''
+                    }`}
                 >
-                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
+                  <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-6">
 
                     {/* Left: Step Icon + Title */}
-                    <div className="flex items-center gap-3.5 sm:gap-4 shrink-0 min-w-0 md:min-w-[280px] lg:min-w-[340px]">
+                    <div className="flex items-center gap-3.5 sm:gap-4 shrink-0 min-w-0 lg:min-w-[340px]">
                       <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#EFE7DC] border border-[#E7DECE] flex items-center justify-center text-[#795744] shrink-0 shadow-2xs">
                         <Icon className="w-5 h-5 sm:w-6 sm:h-6 stroke-[1.8]" />
                       </div>
@@ -176,8 +174,8 @@ export default function Process() {
                     </div>
 
                     {/* Middle: Description Text + "View Detail" Button (Exact to 2nd reference) */}
-                    <div className="flex-1 min-w-0 md:px-4">
-                      <p className="text-xs sm:text-sm lg:text-[15px] text-[#795744]/80 font-normal leading-relaxed">
+                    <div className="flex-1 min-w-0 lg:px-4">
+                      <p className="text-sm sm:text-lg lg:text-base text-[#795744]/80 font-normal leading-relaxed">
                         {step.description}
                       </p>
                       <button
@@ -186,14 +184,14 @@ export default function Process() {
                           e.stopPropagation()
                           openBookingModal()
                         }}
-                        className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-[#795744]/40 text-[#795744] hover:bg-[#795744] hover:text-white text-xs font-semibold tracking-wide transition-all duration-300 mt-2.5 cursor-pointer shadow-2xs"
+                        className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-[#795744]/40 text-[#795744] hover:bg-[#795744] hover:text-white text-xs sm:text-base lg:text-sm font-semibold tracking-wide transition-all duration-300 mt-2.5 cursor-pointer shadow-2xs"
                       >
                         <span>View Detail</span>
                       </button>
                     </div>
 
                     {/* Right: Expand / Collapse Button (Circle with Plus / Minus) */}
-                    <div className="shrink-0 flex items-center justify-end self-end md:self-center">
+                    <div className="shrink-0 flex items-center justify-end self-end lg:self-center">
                       <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#E7DECE] bg-white flex items-center justify-center text-[#795744] shadow-2xs transition-transform duration-300 hover:scale-105">
                         {isExpanded ? (
                           <Minus className="w-4 h-4 stroke-[2]" />

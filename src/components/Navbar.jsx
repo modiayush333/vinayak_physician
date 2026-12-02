@@ -54,6 +54,7 @@ export default function Navbar() {
               className="h-9 w-auto max-w-[220px] object-contain min-[380px]:h-10 sm:h-12 sm:max-w-none md:h-14"
               width={180}
               height={56}
+              loading="lazy"
               decoding="async"
               fetchPriority="high"
             />
