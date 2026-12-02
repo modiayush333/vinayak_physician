@@ -9,11 +9,11 @@ import {
 import { openBookingModal } from './BookingModal'
 
 // Image assets
-import step1Consultation from '../assets/Images/Process/step1.jpg'
-import step4Recovery from '../assets/Images/Process/step4.jpg'
-import patientDoctorHands from '../assets/Images/patient_doctor_hands.png'
-import patientAmitAvatar from '../assets/Images/patient_amit_avatar.png'
-import patientHeadlineAvatar from '../assets/Images/headline_patient_avatar.jpg'
+import step1Consultation from '../assets/Images/Process/step1.webp'
+import step4Recovery from '../assets/Images/Process/step4.webp'
+import patientDoctorHands from '../assets/Images/patient_doctor_hands.webp'
+import patientAmitAvatar from '../assets/Images/patient_amit_avatar.webp'
+import patientHeadlineAvatar from '../assets/Images/headline_patient_avatar.webp'
 import drRonakAvatar from '../assets/Images/drronak.webp'
 import advancedTechImg from '../assets/Images/Facilites/ICU.webp'
 
@@ -44,35 +44,35 @@ const EASE = [0.22, 1, 0.36, 1]
 const TESTIMONIALS = [
   {
     id: 1,
-    name: 'Amit Shah',
-    role: 'Cardiac Recovery Patient',
+    name: 'Patel Darshanika',
+    role: 'Verified Patient',
     rating: 5,
-    text: 'Dr. Ronak Modi is extremely knowledgeable and compassionate. His timely diagnosis and ICU care saved my father from a critical condition.',
-    avatar: patientAmitAvatar,
+    text: 'I had an outstanding experience at Vinayak Heart Medicare & Dental hospital. The general physician, Dr. Ronak Modi, was Excellent doctors and  extremely knowledgeable, thorough, and took the time to listen to all my concerns without any rush. The diagnosis was precise, and the treatment plan was explained clearly. The nursing team and front desk staff were incredibly supportive, polite, and efficient, making the entire process smooth. The hospital premises are clean, well-maintained, and hygienic. I highly recommend this hospital to anyone looking for compassionate and top-tier medical care.',
+    avatarClass: 'bg-[#173653] text-white',
   },
   {
     id: 2,
-    name: 'Priya Patel',
-    role: 'Diabetes Management',
+    name: 'Shelieshbhai Parmar',
+    role: 'Verified Patient',
     rating: 5,
-    text: 'I was struggling with fluctuating sugar levels for years. Within 8 weeks of personalized medical care, my HbA1c is completely controlled.',
-    avatar: patientHeadlineAvatar,
+    text: 'I had good experience  vinayak heart medicare and dental hospital under the care of Dr . Ronak modi sir the general physician was highlly professional and best physician in himmatnagar and the staff also well behaved. The cleaning was best and highly recommend this hospital',
+    avatarClass: 'bg-[#795744] text-white',
   },
   {
     id: 3,
-    name: 'Rajesh Sharma',
-    role: 'Hypertension & Heart Check',
+    name: 'Suril Modi',
+    role: 'Verified Patient',
     rating: 5,
-    text: 'Professional, clean hospital with advanced ICU monitoring. Dr. Modi explained every step patiently and restored my confidence in recovery.',
-    avatar: drRonakAvatar,
+    text: 'My Grandfather Admitted in Hospital & get good treatment & excellent Service. The cleanliness in Hospital is Very Good .My Grandfather is treated with Professionalism, empathy & Geniune Care. Doctor took the time to truly listen to our concerns, explain  diagnosis in terms I could understand. I am beyond greatful for exceptional care and confidently recommend to anyone seeking top tier Medical Attention .',
+    avatarClass: 'bg-[#0888A0] text-white',
   },
   {
     id: 4,
-    name: 'Meera Desai',
-    role: 'Preventive Cardiology',
+    name: 'Shankarbhai Patel',
+    role: 'Verified Patient',
     rating: 5,
-    text: 'Compassionate, thorough and attentive. The staff and doctor treat patients like family. Truly the best physician in Ahmedabad.',
-    avatar: patientAmitAvatar,
+    text: 'I had an outstanding experience at vinayak heart medicare and dental hospital.the dr. Ronak modi best physician in himmatnagar. And the hospital premises are clean well maintained and hygienic . I highly recommend this hospital to anyone looking for compassionate and top tier medical care.',
+    avatarClass: 'bg-[#A9C9E5] text-[#173653]',
   },
 ]
 
@@ -80,28 +80,36 @@ export default function WhyChooseUs() {
   const sectionRef = useRef(null)
   const inView = useInView(sectionRef, { once: true, amount: 0.12 })
 
-  // Interactive Before/After recovery slider state (0% to 100%)
+  // Interactive Before/After recovery slider state (0% to 100% full range)
   const [sliderPos, setSliderPos] = useState(50)
   const [isDragging, setIsDragging] = useState(false)
   const sliderContainerRef = useRef(null)
 
-  const handleSliderMove = useCallback((clientX) => {
+  const updateSliderFromClientX = useCallback((clientX) => {
     if (!sliderContainerRef.current) return
     const rect = sliderContainerRef.current.getBoundingClientRect()
+    if (!rect.width) return
     const x = clientX - rect.left
-    const percent = Math.max(10, Math.min(90, (x / rect.width) * 100))
+    const percent = Math.max(0, Math.min(100, (x / rect.width) * 100))
     setSliderPos(percent)
   }, [])
 
-  const handleMouseMove = (e) => {
-    if (!isDragging) return
-    handleSliderMove(e.clientX)
+  const handlePointerDown = (e) => {
+    e.currentTarget.setPointerCapture?.(e.pointerId)
+    setIsDragging(true)
+    updateSliderFromClientX(e.clientX)
   }
 
-  const handleTouchMove = (e) => {
-    if (e.touches && e.touches[0]) {
-      handleSliderMove(e.touches[0].clientX)
+  const handlePointerMove = (e) => {
+    if (!isDragging) return
+    updateSliderFromClientX(e.clientX)
+  }
+
+  const handlePointerUp = (e) => {
+    if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId)
     }
+    setIsDragging(false)
   }
 
   return (
@@ -148,7 +156,7 @@ export default function WhyChooseUs() {
           {/* ============================================================ */}
           {/* COLUMN 1: Real Results Slider + Free Consultation Card       */}
           {/* ============================================================ */}
-          <div className="flex flex-col gap-5 lg:gap-6 h-full">
+          <div className="flex flex-col gap-5 md:contents lg:flex lg:flex-col lg:gap-6 lg:h-full">
 
             {/* 1.1 BEFORE / AFTER RECOVERY SLIDER CARD */}
             <motion.div
@@ -156,39 +164,34 @@ export default function WhyChooseUs() {
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.65, delay: 0.1, ease: EASE }}
               ref={sliderContainerRef}
-              onMouseDown={() => setIsDragging(true)}
-              onMouseUp={() => setIsDragging(false)}
-              onMouseLeave={() => setIsDragging(false)}
-              onMouseMove={handleMouseMove}
-              onTouchMove={handleTouchMove}
-              className="relative w-full h-[400px] sm:h-[420px] lg:h-[430px] rounded-3xl overflow-hidden bg-[#F2ECE3] border border-[#E7DECE] shadow-xs cursor-ew-resize select-none group shrink-0"
+              onPointerDown={handlePointerDown}
+              onPointerMove={handlePointerMove}
+              onPointerUp={handlePointerUp}
+              onPointerCancel={handlePointerUp}
+              className="relative w-full h-[400px] sm:h-[420px] lg:h-[430px] rounded-3xl overflow-hidden bg-[#F2ECE3] border border-[#E7DECE] shadow-xs cursor-ew-resize select-none touch-none group shrink-0 md:col-start-1 md:row-start-1"
             >
               {/* "After" Layer (Base / Underneath Image - Smiling Recovered Patient) */}
-              <div className="absolute inset-0 w-full h-full">
+              <div className="absolute inset-0 w-full h-full pointer-events-none">
                 <img
                   src={step4Recovery}
                   alt="After Treatment - Healthy Patient Recovery"
-                  className="w-full h-full object-cover object-center pointer-events-none"
+                  className="w-full h-full object-cover object-center pointer-events-none select-none"
                   loading="lazy"
+                  draggable={false}
                 />
               </div>
 
-              {/* "Before" Layer (Clipped Top Image - Initial Patient Consultation) */}
+              {/* "Before" Layer (GPU-composited clip-path for full 0%-100% butter-smooth swipe) */}
               <div
-                className="absolute inset-0 h-full overflow-hidden"
-                style={{ width: `${sliderPos}%` }}
+                className="absolute inset-0 w-full h-full pointer-events-none will-change-[clip-path]"
+                style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
               >
                 <img
                   src={step1Consultation}
                   alt="Before Treatment - Initial Evaluation"
-                  className="absolute inset-0 h-full object-cover object-center pointer-events-none"
-                  style={{
-                    width: sliderContainerRef.current
-                      ? `${sliderContainerRef.current.clientWidth}px`
-                      : '100%',
-                    maxWidth: 'none',
-                  }}
+                  className="w-full h-full object-cover object-center pointer-events-none select-none"
                   loading="lazy"
+                  draggable={false}
                 />
               </div>
 
@@ -209,10 +212,14 @@ export default function WhyChooseUs() {
 
               {/* Interactive Divider Line with Circular Slider Handle */}
               <div
-                className="absolute top-0 bottom-0 w-0.5 bg-white shadow-[0_0_10px_rgba(0,0,0,0.35)] z-20 pointer-events-none"
+                className="absolute top-0 bottom-0 w-0.5 bg-white shadow-[0_0_10px_rgba(0,0,0,0.35)] z-20 pointer-events-none will-change-[left]"
                 style={{ left: `${sliderPos}%` }}
               >
-                <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white text-[#173653] shadow-lg flex items-center justify-center border border-[#E7DECE] cursor-ew-resize">
+                <div
+                  className={`absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white text-[#173653] shadow-lg flex items-center justify-center border border-[#E7DECE] cursor-ew-resize transition-transform duration-150 ${
+                    isDragging ? 'scale-110' : ''
+                  }`}
+                >
                   <MoveHorizontal className="w-4 h-4 text-[#173653]" />
                 </div>
               </div>
@@ -226,11 +233,11 @@ export default function WhyChooseUs() {
                   Real results, real patients
                 </h3>
                 <div className="flex flex-wrap items-center gap-2 mt-2">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-md text-[0.68rem] sm:text-xs font-medium text-white border border-white/25">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-md text-[0.68rem] sm:text-sm lg:text-xs font-medium text-white border border-white/25">
                     <Calendar className="w-3 h-3" />
                     <span>12 Weeks</span>
                   </span>
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-md text-[0.68rem] sm:text-xs font-medium text-white border border-white/25">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-md text-[0.68rem] sm:text-sm lg:text-xs font-medium text-white border border-white/25">
                     <Sparkles className="w-3 h-3" />
                     <span>Cardiac Rehabilitation</span>
                   </span>
@@ -243,25 +250,25 @@ export default function WhyChooseUs() {
               initial={{ opacity: 0, y: 25 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.65, delay: 0.18, ease: EASE }}
-              className="relative p-6 sm:p-7 rounded-3xl bg-[#F5EFEB] border border-[#E7DECE] text-center flex flex-col items-center justify-center gap-3 sm:gap-3.5 shadow-xs flex-1 min-h-[220px]"
+              className="relative p-6 sm:p-7 rounded-3xl bg-[#F5EFEB] border border-[#E7DECE] text-center flex flex-col items-center justify-center gap-3 sm:gap-3.5 shadow-xs flex-1 min-h-[220px] md:col-start-2 md:row-start-1"
             >
               {/* Top FREE Tag Badge */}
-              <span className="inline-block px-3.5 py-1 rounded-full bg-white border border-[#E7DECE] text-[0.68rem] sm:text-xs font-bold text-[#795744] uppercase tracking-wider shadow-xs">
+              <span className="inline-block px-3.5 py-1 rounded-full bg-white border border-[#E7DECE] text-[0.68rem] sm:text-sm lg:text-xs font-bold text-[#795744] uppercase tracking-wider shadow-xs">
                 Free
               </span>
 
               {/* Subtitle & Title */}
               <div>
-                <span className="block text-[0.72rem] sm:text-xs font-medium text-[#795744] uppercase tracking-widest mb-1">
+                <span className="block text-[0.72rem] sm:text-sm lg:text-xs font-medium text-[#795744] uppercase tracking-widest mb-1">
                   Complimentary
                 </span>
                 <h3
-                  className="font-serif text-xl sm:text-2xl text-[#173653] font-normal leading-tight"
+                  className="font-serif text-xl sm:text-3xl lg:text-2xl text-[#173653] font-normal leading-tight"
                   style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                 >
                   Cardiac &amp; Health Analysis
                 </h3>
-                <p className="text-xs sm:text-sm text-[#795744] mt-1 font-normal">
+                <p className="text-xs sm:text-lg lg:text-sm text-[#795744] mt-1 font-normal">
                   Expert physician evaluation at no cost
                 </p>
               </div>
@@ -270,7 +277,7 @@ export default function WhyChooseUs() {
               <button
                 type="button"
                 onClick={openBookingModal}
-                className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-[#795744] hover:bg-[#624433] text-white text-xs sm:text-sm font-semibold shadow-sm transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer mt-0.5"
+                className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-[#795744] hover:bg-[#624433] text-white text-xs sm:text-base lg:text-sm font-semibold shadow-sm transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer mt-0.5"
               >
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Book now</span>
@@ -282,14 +289,14 @@ export default function WhyChooseUs() {
           {/* ============================================================ */}
           {/* COLUMN 2 (WIDER): Experience + Tailored to Health + Tech     */}
           {/* ============================================================ */}
-          <div className="flex flex-col gap-5 lg:gap-6 h-full">
+          <div className="flex flex-col gap-5 md:contents lg:flex lg:flex-col lg:gap-6 lg:h-full">
 
             {/* 2.1 SEAMLESS CLIENT EXPERIENCE (Task 2: Hand image touches box edges from left to right, exact to 3rd ref image!) */}
             <motion.div
               initial={{ opacity: 0, y: 25 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.65, delay: 0.14, ease: EASE }}
-              className="relative rounded-3xl bg-[#F5EFEB] border border-[#E7DECE] shadow-xs flex flex-col justify-between overflow-hidden min-h-[220px]"
+              className="relative rounded-3xl bg-[#F5EFEB] border border-[#E7DECE] shadow-xs flex flex-col justify-between overflow-hidden min-h-[220px] md:col-start-1 md:row-start-2"
             >
               <div className="p-6 sm:p-7 pb-1">
                 <h3
@@ -318,7 +325,7 @@ export default function WhyChooseUs() {
               initial={{ opacity: 0, y: 25 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.65, delay: 0.22, ease: EASE }}
-              className="relative p-6 sm:p-7 rounded-3xl bg-[#F5EFEB] border border-[#E7DECE] shadow-xs flex flex-col justify-end items-center overflow-hidden min-h-[320px] sm:min-h-[350px] lg:min-h-[360px] group select-none"
+              className="relative p-6 sm:p-7 rounded-3xl bg-[#F5EFEB] border border-[#E7DECE] shadow-xs flex flex-col justify-end items-center overflow-hidden min-h-[320px] sm:min-h-[350px] lg:min-h-[360px] group select-none md:col-start-1 md:row-start-3"
             >
               {/* Continuous Rotating Wheel (Wider circle, shifted slightly lower, clockwise Left to Right) */}
               <div
@@ -388,12 +395,12 @@ export default function WhyChooseUs() {
               {/* Center Content: Nestled inside the arch, clean & unobstructed */}
               <div className="relative z-20 text-center max-w-[260px] sm:max-w-[310px] mx-auto mt-auto pb-4 sm:pb-5 px-2 pointer-events-none">
                 <h3
-                  className="font-serif text-2xl sm:text-[1.8rem] text-[#795744] font-normal leading-snug tracking-tight"
+                  className="font-serif text-2xl sm:text-[2rem] lg:text-[1.8rem] text-[#795744] font-normal leading-snug tracking-tight"
                   style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                 >
                   Tailored to your health
                 </h3>
-                <p className="text-xs sm:text-sm text-[#795744]/80 mt-1.5 font-normal leading-relaxed">
+                <p className="text-xs sm:text-base lg:text-sm text-[#795744]/80 mt-1.5 font-medium leading-relaxed">
                   Customized treatment plans for every patient and condition
                 </p>
               </div>
@@ -404,7 +411,7 @@ export default function WhyChooseUs() {
               initial={{ opacity: 0, y: 25 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.65, delay: 0.28, ease: EASE }}
-              className="relative h-[180px] sm:h-[195px] rounded-3xl overflow-hidden bg-slate-900 border border-[#E7DECE] shadow-xs group"
+              className="relative h-[180px] sm:h-[195px] rounded-3xl overflow-hidden bg-slate-900 border border-[#E7DECE] shadow-xs group md:col-start-1 md:row-start-4"
             >
               <img
                 src={advancedTechImg}
@@ -416,12 +423,12 @@ export default function WhyChooseUs() {
 
               <div className="absolute bottom-5 left-5 right-5 z-10 text-white">
                 <h3
-                  className="font-serif text-xl sm:text-2xl font-normal leading-tight drop-shadow-sm"
+                  className="font-serif text-xl sm:text-3xl lg:text-2xl font-normal leading-tight drop-shadow-sm"
                   style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                 >
                   Advanced technology
                 </h3>
-                <p className="text-xs text-white/80 mt-1 font-light">
+                <p className="text-xs sm:text-lg lg:text-sm text-white/80 mt-1 font-light">
                   Modern ICU &amp; high-precision diagnostics
                 </p>
               </div>
@@ -432,14 +439,14 @@ export default function WhyChooseUs() {
           {/* ============================================================ */}
           {/* COLUMN 3 (SLIGHTLY DECREASED WIDTH): Excellence + Reviews   */}
           {/* ============================================================ */}
-          <div className="flex flex-col gap-5 lg:gap-6 h-full">
+          <div className="flex flex-col gap-5 md:contents lg:flex lg:flex-col lg:gap-6 lg:h-full">
 
             {/* 3.1 MEDICAL EXCELLENCE STAT CARD (Task 3: 2nd image on TOP of 1st and 3rd!) */}
             <motion.div
               initial={{ opacity: 0, y: 25 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.65, delay: 0.16, ease: EASE }}
-              className="relative p-6 sm:p-7 rounded-3xl bg-[#F5EFEB] border border-[#E7DECE] shadow-xs flex items-center justify-between min-h-[220px] overflow-hidden"
+              className="relative p-6 sm:p-7 rounded-3xl bg-[#F5EFEB] border border-[#E7DECE] shadow-xs flex items-center justify-between min-h-[220px] overflow-hidden md:col-start-2 md:row-start-2"
             >
               {/* Left Stat & Badges */}
               <div className="z-10">
@@ -449,16 +456,16 @@ export default function WhyChooseUs() {
                 >
                   15+
                 </span>
-                <span className="block text-xs sm:text-sm text-[#795744] font-medium mt-2 mb-4 leading-snug">
+                <span className="block text-xs sm:text-lg lg:text-sm text-[#795744] font-medium mt-2 mb-4 leading-snug">
                   Years of medical
                   <br />
                   excellence
                 </span>
                 <div className="flex flex-col gap-2">
-                  <span className="inline-block px-3.5 py-1.5 rounded-full bg-white border border-[#E7DECE] text-[0.7rem] sm:text-xs font-semibold text-[#795744] shadow-2xs w-fit">
+                  <span className="inline-block px-3.5 py-1.5 rounded-full bg-white border border-[#E7DECE] text-[0.7rem] sm:text-sm lg:text-xs font-semibold text-[#795744] shadow-2xs w-fit">
                     15,000+ Patients Treated
                   </span>
-                  <span className="inline-block px-3.5 py-1.5 rounded-full bg-white border border-[#E7DECE] text-[0.7rem] sm:text-xs font-semibold text-[#795744] shadow-2xs w-fit">
+                  <span className="inline-block px-3.5 py-1.5 rounded-full bg-white border border-[#E7DECE] text-[0.7rem] sm:text-sm lg:text-xs font-semibold text-[#795744] shadow-2xs w-fit">
                     24/7 Critical Care
                   </span>
                 </div>
@@ -503,7 +510,7 @@ export default function WhyChooseUs() {
               initial={{ opacity: 0, y: 25 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.65, delay: 0.24, ease: EASE }}
-              className="relative p-6 sm:p-7 rounded-3xl bg-[#F5EFEB] border border-[#E7DECE] shadow-xs flex-1 flex flex-col justify-between overflow-hidden min-h-[380px]"
+              className="relative p-6 sm:p-7 rounded-3xl bg-[#F5EFEB] border border-[#E7DECE] shadow-xs flex-1 flex flex-col justify-between overflow-hidden min-h-[380px] md:col-start-2 md:row-start-3 md:row-span-2"
             >
               {/* Header: 5 Stars + 99% + Subtext (CENTERED as requested in Task 4!) */}
               <div className="mb-4 text-center flex flex-col items-center justify-center">
@@ -518,7 +525,7 @@ export default function WhyChooseUs() {
                 >
                   99%
                 </span>
-                <span className="block text-xs sm:text-sm text-[#795744] font-medium mt-1.5 text-center">
+                <span className="block text-xs sm:text-base lg:text-sm text-[#795744] font-medium mt-1.5 text-center">
                   5,000+ Happy &amp; healthy patients
                 </span>
               </div>
@@ -526,7 +533,7 @@ export default function WhyChooseUs() {
               {/* VERTICAL AUTO-SCROLLING TESTIMONIAL TICKER */}
               {/* Masked at top and bottom for smooth fade in/out */}
               <div
-                className="relative h-[250px] sm:h-[350px] overflow-hidden group"
+                className="relative h-[250px] sm:h-[350px] md:h-[410px] lg:h-[350px] overflow-hidden group"
                 style={{
                   maskImage:
                     'linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%)',
@@ -550,26 +557,26 @@ export default function WhyChooseUs() {
                       </div>
 
                       {/* Review Quote */}
-                      <p className="text-[0.72rem] sm:text-xs text-[#173653] leading-relaxed font-normal">
+                      <p className="text-[0.72rem] sm:text-lg lg:text-sm text-[#173653] leading-relaxed font-normal">
                         &ldquo;{review.text}&rdquo;
                       </p>
 
                       {/* Patient Info */}
                       <div className="flex items-center justify-between pt-2 mt-2 border-t border-[#E7DECE]/50">
                         <div>
-                          <span className="block text-xs font-semibold text-[#173653] leading-tight">
+                          <span className="block text-xs sm:text-lg lg:text-base font-semibold text-[#173653] leading-tight">
                             {review.name}
                           </span>
-                          <span className="block text-[0.66rem] text-[#795744]">
+                          {/* <span className="block text-[0.66rem] text-[#795744]">
                             {review.role}
-                          </span>
+                          </span> */}
                         </div>
-                        <img
-                          src={review.avatar}
-                          alt={review.name}
-                          className="w-7 h-7 rounded-full object-cover border border-[#E7DECE] shadow-2xs"
-                          loading="lazy"
-                        />
+                        <div
+                          aria-label={review.name}
+                          className={`w-7 h-7 rounded-full flex items-center justify-center text-xs sm:text-base font-bold uppercase border border-[#E7DECE] shadow-2xs shrink-0 select-none ${review.avatarClass}`}
+                        >
+                          {review.name.trim().charAt(0).toUpperCase()}
+                        </div>
                       </div>
                     </div>
                   ))}

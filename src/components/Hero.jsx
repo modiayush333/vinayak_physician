@@ -15,8 +15,7 @@ import {
   Dna,
   Plus,
 } from 'lucide-react'
-import heroDoctorPatient from '../assets/Images/hero_doctor_patient.jpg'
-import patientAvatar from '../assets/Images/patient_amit_avatar.png'
+import heroDoctorPatient from '../assets/Images/hero_doctor_patient.webp'
 import { openBookingModal } from './BookingModal'
 
 const EASE = [0.22, 1, 0.36, 1]
@@ -54,7 +53,7 @@ export default function Hero() {
         <div className="relative flex flex-col lg:flex-row items-center lg:items-center justify-between gap-6 lg:gap-8 mb-8 sm:mb-10 lg:mb-14">
 
           {/* LEFT: "Trusted Physician" Card */}
-          <motion.div
+          {/* <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.75, ease: EASE }}
@@ -65,15 +64,15 @@ export default function Hero() {
                 <HeartPulse className="w-5 h-5" />
               </div>
               <div className="min-w-0">
-                <span className="block text-xs sm:text-sm font-bold text-[#173653] leading-tight">
+                <span className="block text-xs sm:text-base font-bold text-[#173653] leading-tight">
                   Trusted Physician
                 </span>
-                <span className="block text-[0.68rem] sm:text-xs text-[#795744] font-normal tracking-tight mt-0.5 whitespace-nowrap">
+                <span className="block text-[0.68rem] sm:text-sm text-[#795744] font-normal tracking-tight mt-0.5 whitespace-nowrap">
                   Cardiology • Diabetes • General Medicine
                 </span>
               </div>
             </div>
-          </motion.div>
+          </motion.div> */}
 
           {/* CENTER: Main Serif Editorial Headline + Subtitle */}
           <motion.div
@@ -97,44 +96,41 @@ export default function Hero() {
           </motion.div>
 
           {/* RIGHT: Patient Review Card with 5 Stars & Avatar */}
-          <motion.div
+          {/* <motion.div
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.75, delay: 0.16, ease: EASE }}
             className="w-full lg:w-auto flex justify-center lg:justify-end order-3"
           >
             <div className="flex flex-col gap-1.5 p-3.5 sm:p-4 rounded-2xl bg-white border border-[#E7DECE]/80 shadow-[0_4px_20px_rgba(23,54,83,0.06)] text-left max-w-[260px] sm:max-w-[280px] hover:shadow-[0_8px_25px_rgba(23,54,83,0.09)] transition-shadow">
-              {/* Star Rating */}
+             
               <div className="flex items-center gap-1 text-[#2B6CB0]">
                 {[...Array(5)].map((_, i) => (
                   <Star key={i} className="w-3.5 h-3.5 fill-current" />
                 ))}
               </div>
 
-              {/* Review Text */}
-              <p className="text-[0.72rem] sm:text-xs text-[#173653] leading-relaxed font-normal">
-                Dr. Ronak Modi is extremely knowledgeable, compassionate and truly cares about his patients.
+            
+              <p className="text-[0.72rem] sm:text-sm text-[#173653] leading-relaxed font-normal line-clamp-3">
+                I had an outstanding experience at Vinayak Heart Medicare &amp; Dental hospital. The general physician, Dr. Ronak Modi, was Excellent doctors and  extremely knowledgeable, thorough, and took the time to listen to all my concerns without any rush. The diagnosis was precise, and the treatment plan was explained clearly. The nursing team and front desk staff were incredibly supportive, polite, and efficient, making the entire process smooth. The hospital premises are clean, well-maintained, and hygienic. I highly recommend this hospital to anyone looking for compassionate and top-tier medical care.
               </p>
 
-              {/* Patient Details */}
+             
               <div className="flex items-center justify-between pt-1.5 mt-0.5 border-t border-[#E7DECE]/50">
                 <div>
-                  <span className="block text-xs font-semibold text-[#173653] leading-tight">
-                    Amit Shah
-                  </span>
-                  <span className="block text-[0.68rem] text-[#795744]">
-                    Patient
+                  <span className="block text-xs sm:text-base font-semibold text-[#173653] leading-tight">
+                    Patel Darshanika
                   </span>
                 </div>
-                <img
-                  src={patientAvatar}
-                  alt="Amit Shah - Patient"
-                  className="w-8 h-8 rounded-full object-cover border border-[#E7DECE] shadow-xs"
-                  loading="lazy"
-                />
+                <div
+                  aria-label="Patel Darshanika"
+                  className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold uppercase border border-[#E7DECE] shadow-xs shrink-0 select-none bg-[#173653] text-white"
+                >
+                  P
+                </div>
               </div>
             </div>
-          </motion.div>
+          </motion.div> */}
 
         </div>
 
@@ -152,7 +148,7 @@ export default function Hero() {
             src={heroDoctorPatient}
             alt="Dr. Ronak Modi - Consultant Physician & Cardiologist with Patient"
             className="w-full h-full object-cover object-[center_20%] sm:object-[center_25%] select-none pointer-events-none"
-            loading="eager"
+            loading="lazy"
             decoding="async"
           />
 
@@ -200,7 +196,7 @@ export default function Hero() {
                         openBookingModal()
                       }}
                       title={`Book ${service.name} Consultation`}
-                      className="absolute flex flex-col items-center justify-between py-3.5 px-2 rounded-full backdrop-blur-md bg-white/55 hover:bg-white border border-white/55 shadow-[0_8px_25px_rgba(23,54,83,0.14)] transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer pointer-events-auto group overflow-hidden"
+                      className="absolute flex flex-col items-center justify-between py-3.5 px-2 rounded-full backdrop-blur-md bg-white/80 hover:bg-white border border-white/55 shadow-[0_8px_25px_rgba(23,54,83,0.14)] transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer pointer-events-auto group overflow-hidden"
                       style={{
                         bottom: '150px',
                         width: '66px',

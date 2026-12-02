@@ -461,6 +461,7 @@ export default function Facilities() {
                   src={activeModalItem.image}
                   alt={activeModalItem.title}
                   className="max-h-full max-w-full object-contain select-none drop-shadow-lg"
+                  loading="lazy"
                 />
               </div>
             </motion.div>

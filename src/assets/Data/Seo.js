@@ -5,22 +5,22 @@ export const SITE_URL = 'https://www.vinayakheart.com'
 
 export const seoData = {
   siteName: 'Vinayak Heart Medicare',
-  title: 'Cardiologist & Physician | Vinayak Heart Medicare',
+  title: 'Best Cardiologist & Physician | Vinayak Heart Medicare',
   description:
     'Get expert heart, diabetes and critical care from Dr. Ronak Modi at Vinayak Heart Medicare. Book your appointment online now for trusted treatment.',
   keywords:
-    'physician, cardiologist, diabetologist, heart care, diabetes treatment, ICU, Dr Ronak Modi, Vinayak Heart Medicare, book appointment',
+    'physician, cardiologist, diabetologist, heart care, diabetes treatment, ICU, Dr Ronak Modi, Vinayak Heart Medicare, Himatnagar, book appointment',
   canonical: `${SITE_URL}/`,
   ogImage: `${SITE_URL}/favicon.webp`,
   locale: 'en_IN',
   twitterHandle: '',
-  phone: '+919876543210',
+  phone: '+916354415883',
   email: 'care@vinayakheart.com',
   address: {
-    streetAddress: 'Vinayak Heart, Medical & Dental Hospital',
-    addressLocality: 'Gandhinagar',
+    streetAddress: '1st Floor, Care Doctor House, Char Rasta, nr. Sahakari Jin, Industrial Area',
+    addressLocality: 'Himatnagar',
     addressRegion: 'Gujarat',
-    postalCode: '382421',
+    postalCode: '383001',
     addressCountry: 'IN',
   },
   doctorName: 'Dr. Ronak Modi',

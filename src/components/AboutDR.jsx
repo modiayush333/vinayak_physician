@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
-import drCutout from '../assets/Images/dr_ronak_hero.png'
+import drCutout from '../assets/Images/dr_ronak_hero.webp'
 
 const EASE = [0.22, 1, 0.36, 1]
 
@@ -102,7 +102,7 @@ export default function AboutDR() {
           transition={{ duration: 0.7, delay: 0.32, ease: EASE }}
           className="max-w-3xl lg:max-w-4xl mx-auto"
         >
-          <p className="text-sm sm:text-base lg:text-lg text-black font-normal leading-relaxed sm:leading-loose text-center">
+          <p className="text-base sm:text-xl lg:text-lg text-black font-normal leading-relaxed sm:leading-loose text-center">
             Dr. Ronak Modi (MBBS, M.D. Medicine) specializes in cardiology, diabetes, general medicine, and critical care, with experience treating 5,000+ ICU patients. Educated at B.J. Medical College and V.S. Hospital, he has served at Apollo, Civil, and Rajesh Hospitals and received{' '}
             <span
               className="inline rounded-full bg-[#795744]/80 text-white font-medium px-3 py-0.5 shadow-xs"
