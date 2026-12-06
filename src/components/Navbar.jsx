@@ -42,8 +42,8 @@ export default function Navbar() {
       <nav
         className={`fixed left-0 right-0 top-0 z-50 transition-all duration-500 ${
           scrolled || menuOpen
-            ? ' bg-[#FAF7F2]/90 shadow-[0_10px_40px_rgba(23,61,68,0.08)] backdrop-blur-2xl backdrop-saturate-150 border-b border-[#E7DECE]/80'
-            : ' bg-[#FAF7F2]/75 shadow-[0_4px_24px_rgba(23,61,68,0.05)] backdrop-blur-xl backdrop-saturate-150 border-b border-[#E7DECE]/50'
+            ? ' bg-site-bg/90 shadow-[0_10px_40px_rgba(23,61,68,0.08)] backdrop-blur-2xl backdrop-saturate-150 border-b border-[#E7DECE]/80'
+            : ' bg-site-bg/75 shadow-[0_4px_24px_rgba(23,61,68,0.05)] backdrop-blur-xl backdrop-saturate-150 border-b border-[#E7DECE]/50'
         }`}
       >
         <div className="container mx-auto flex min-h-16 items-center justify-between gap-2 px-4 py-2.5 sm:min-h-[72px] sm:gap-3 sm:px-6 md:px-8 lg:px-10 xl:px-12">

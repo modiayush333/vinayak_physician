@@ -76,7 +76,7 @@ export default function Process() {
     <section
       ref={sectionRef}
       id="process"
-      className="relative w-full bg-[#FAF7F2] py-16 sm:py-20 lg:pb-20 text-[#173653] overflow-hidden transition-colors duration-300"
+      className="relative w-full bg-site-bg py-16 sm:py-20 lg:pb-20 text-[#173653] overflow-hidden transition-colors duration-300"
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-10 max-w-[1300px] relative z-10">
 

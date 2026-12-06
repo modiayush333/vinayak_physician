@@ -107,7 +107,7 @@ export default function Footer() {
               initial={{ opacity: 0, y: 16 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.7, delay: 0.1, ease }}
-              className="mt-2.5 sm:mt-3 text-base sm:text-xl lg:text-[15px] xl:text-base text-white/85 max-w-xl mx-auto font-normal leading-relaxed"
+              className="mt-2.5 sm:mt-3 text-base sm:text-xl lg:text-[0.9375rem] xl:text-base text-white/85 max-w-xl mx-auto font-normal leading-relaxed"
             >
               {ctaDesc ||
                 'Get expert care for heart health, diabetes, general medicine, and critical conditions with personalised guidance from an experienced physician.'}

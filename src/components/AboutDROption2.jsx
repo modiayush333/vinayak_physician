@@ -12,7 +12,7 @@ export default function AboutDROption2() {
     <section
       ref={sectionRef}
       id="about-dr-option-2"
-      className="relative w-full bg-[#FAF7F2] py-16 sm:py-20 lg:py-24 text-[#173653] overflow-hidden transition-colors duration-300"
+      className="relative w-full bg-site-bg py-16 sm:py-20 lg:py-24 text-[#173653] overflow-hidden transition-colors duration-300"
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
 

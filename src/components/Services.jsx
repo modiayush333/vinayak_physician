@@ -270,7 +270,7 @@ export default function Services() {
     <section
       ref={sectionRef}
       id="services"
-      className="relative overflow-hidden bg-[#FAF7F2] py-16 sm:pb-20 lg:pb-20 text-[#173653] transition-colors duration-300"
+      className="relative overflow-hidden bg-site-bg py-16 sm:pb-20 lg:pb-20 text-[#173653] transition-colors duration-300"
     >
       <div className="container relative mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 text-center">
         {/* Pill Badge: Our Services (Exact style as About Doctor Option 1) */}
