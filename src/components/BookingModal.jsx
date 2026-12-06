@@ -100,8 +100,8 @@ function StepIcon({ type }) {
 }
 
 const fieldClass = `
-  w-full rounded-xl border border-[#E7DECE] bg-[#FAF7F2]
-  font-body text-[14px] text-[#173653] outline-none
+  w-full rounded-xl border border-[#E7DECE] bg-site-bg
+  font-body text-sm text-[#173653] outline-none
   transition focus:border-[#795744]/60 focus:bg-white
   placeholder:text-[#795744]/45
 `
@@ -153,7 +153,7 @@ const bookingDefaultValues = {
 
 function FieldError({ message }) {
   if (!message) return null
-  return <p className="mt-1.5 font-body text-[12px] text-red-500">{message}</p>
+  return <p className="mt-1.5 font-body text-xs text-red-500">{message}</p>
 }
 
 function startOfDay(d) {
@@ -257,7 +257,7 @@ function usePopoverPosition(anchorRef, open, panelHeight = 320) {
   return style
 }
 
-function DatePickerField({ value, onChange, error }) {
+function DatePickerField({ value, onChange, error, compact = false }) {
   const today = useMemo(() => startOfDay(new Date()), [])
   const [open, setOpen] = useState(false)
   const [view, setView] = useState(() => value || today)
@@ -296,20 +296,24 @@ function DatePickerField({ value, onChange, error }) {
 
   return (
     <div ref={rootRef} className="relative">
-      <p className="mb-1.5 font-body text-[14px] font-medium text-gray-600 sm:text-[15px]">Preferred Date</p>
+      {!compact && (
+        <p className="mb-1.5 font-body text-sm font-medium text-gray-600 sm:text-[0.9375rem]">Preferred Date</p>
+      )}
       <button
         ref={buttonRef}
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className={`${fieldClass} ${error ? fieldErrorClass : ''} relative flex w-full cursor-pointer items-center justify-between py-3.5 pl-4 pr-11 text-left`}
+        className={`${fieldClass} ${error ? fieldErrorClass : ''} relative flex w-full cursor-pointer items-center justify-between text-left ${
+          compact ? 'py-2.5 pl-3 pr-8 text-[0.8125rem]' : 'py-3.5 pl-4 pr-11'
+        }`}
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-invalid={Boolean(error)}
       >
-        <span className={value ? 'text-[#173653]' : 'text-[#795744]/50'}>
-          {value ? formatDateLabel(value) : 'Select preferred date'}
+        <span className={`truncate ${value ? 'text-[#173653]' : 'text-[#795744]/50'}`}>
+          {value ? formatDateLabel(value) : compact ? 'Date' : 'Select preferred date'}
         </span>
-        <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2">
+        <span className={`pointer-events-none absolute top-1/2 -translate-y-1/2 ${compact ? 'right-2.5' : 'right-3.5'}`}>
           <IconCalendar color={MUTED} />
         </span>
       </button>
@@ -340,7 +344,7 @@ function DatePickerField({ value, onChange, error }) {
                 aria-label="Choose preferred date"
               >
                 <div className="mb-3 flex items-center justify-between">
-                  <p className="font-body text-[15px] font-semibold text-[#173653]">
+                  <p className="font-body text-[0.9375rem] font-semibold text-[#173653]">
                     {MONTHS[view.getMonth()]} {view.getFullYear()}
                   </p>
                   <div className="flex items-center gap-1">
@@ -348,7 +352,7 @@ function DatePickerField({ value, onChange, error }) {
                       type="button"
                       aria-label="Previous month"
                       onClick={() => setView(new Date(view.getFullYear(), view.getMonth() - 1, 1))}
-                      className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-[#795744] transition hover:bg-[#FAF7F2]"
+                      className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-[#795744] transition hover:bg-site-bg"
                     >
                       ‹
                     </button>
@@ -356,7 +360,7 @@ function DatePickerField({ value, onChange, error }) {
                       type="button"
                       aria-label="Next month"
                       onClick={() => setView(new Date(view.getFullYear(), view.getMonth() + 1, 1))}
-                      className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-[#795744] transition hover:bg-[#FAF7F2]"
+                      className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-[#795744] transition hover:bg-site-bg"
                     >
                       ›
                     </button>
@@ -367,7 +371,7 @@ function DatePickerField({ value, onChange, error }) {
                   {WEEKDAYS.map((day) => (
                     <span
                       key={day}
-                      className="py-1 text-center font-body text-[10px] font-semibold tracking-wide text-[#795744]/60"
+                      className="py-1 text-center font-body text-[0.625rem] font-semibold tracking-wide text-[#795744]/60"
                     >
                       {day}
                     </span>
@@ -388,7 +392,7 @@ function DatePickerField({ value, onChange, error }) {
                           setOpen(false)
                         }}
                         className={`
-                          relative flex h-11 min-h-11 cursor-pointer items-center justify-center rounded-full font-body text-[13px]
+                          relative flex h-11 min-h-11 cursor-pointer items-center justify-center rounded-full font-body text-[0.8125rem]
                           transition
                           ${outside ? 'text-[#795744]/35' : 'text-[#173653]'}
                           ${disabled ? 'cursor-not-allowed opacity-35' : 'hover:bg-[#F5EFEB]'}
@@ -412,7 +416,7 @@ function DatePickerField({ value, onChange, error }) {
   )
 }
 
-function GenderPickerField({ value, onChange, error }) {
+function GenderPickerField({ value, onChange, error, compact = false }) {
   const options = ['Male', 'Female', 'Other']
   const [open, setOpen] = useState(false)
   const rootRef = useRef(null)
@@ -428,13 +432,15 @@ function GenderPickerField({ value, onChange, error }) {
         ref={buttonRef}
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className={`${fieldClass} ${error ? fieldErrorClass : ''} relative flex w-full cursor-pointer items-center justify-between rounded-xl py-3.5 pl-4 pr-10 text-left`}
+        className={`${fieldClass} ${error ? fieldErrorClass : ''} relative flex w-full cursor-pointer items-center justify-between rounded-xl text-left ${
+          compact ? 'py-2.5 pl-3 pr-7 text-[0.8125rem]' : 'py-3.5 pl-4 pr-10'
+        }`}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-invalid={Boolean(error)}
       >
-        <span className={value ? 'text-[#173653]' : 'text-[#795744]/50'}>{value || 'Gender'}</span>
-        <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#9AA3AD]">
+        <span className={`truncate ${value ? 'text-[#173653]' : 'text-[#795744]/50'}`}>{value || 'Gender'}</span>
+        <span className={`pointer-events-none absolute top-1/2 -translate-y-1/2 text-[#9AA3AD] ${compact ? 'right-2.5' : 'right-4'}`}>
           ▾
         </span>
       </button>
@@ -478,11 +484,11 @@ function GenderPickerField({ value, onChange, error }) {
                         }}
                         className={`
                           flex w-full cursor-pointer items-center justify-center rounded-full border px-3 py-2.5
-                          font-body text-[14px] font-medium transition
+                          font-body text-sm font-medium transition
                           ${
                             active
                               ? 'border-[#795744] bg-[#795744] text-white shadow-xs'
-                              : 'border-[#E7DECE] bg-[#FAF7F2] text-[#173653] hover:border-[#795744]/40 hover:bg-[#F5EFEB]'
+                              : 'border-[#E7DECE] bg-site-bg text-[#173653] hover:border-[#795744]/40 hover:bg-[#F5EFEB]'
                           }
                         `}
                       >
@@ -500,7 +506,7 @@ function GenderPickerField({ value, onChange, error }) {
   )
 }
 
-function ServicePickerField({ value, onChange, options = [], error }) {
+function ServicePickerField({ value, onChange, options = [], error, compact = false }) {
   const [open, setOpen] = useState(false)
   const rootRef = useRef(null)
   const panelRef = useRef(null)
@@ -515,13 +521,15 @@ function ServicePickerField({ value, onChange, options = [], error }) {
         ref={buttonRef}
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className={`${fieldClass} ${error ? fieldErrorClass : ''} relative flex w-full cursor-pointer items-center justify-between rounded-xl py-3.5 pl-4 pr-10 text-left`}
+        className={`${fieldClass} ${error ? fieldErrorClass : ''} relative flex w-full cursor-pointer items-center justify-between rounded-xl text-left ${
+          compact ? 'py-2.5 pl-3 pr-7 text-[0.8125rem]' : 'py-3.5 pl-4 pr-10'
+        }`}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-invalid={Boolean(error)}
       >
         <span className={`truncate ${value ? 'text-[#173653]' : 'text-[#795744]/50'}`}>
-          {value || 'Select a service'}
+          {value || (compact ? 'Service' : 'Select a service')}
         </span>
         <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#9AA3AD]">
           ▾
@@ -567,11 +575,11 @@ function ServicePickerField({ value, onChange, options = [], error }) {
                         }}
                         className={`
                           flex w-full cursor-pointer items-center justify-center rounded-full border px-3 py-2.5
-                          text-center font-body text-[14px] font-medium transition
+                          text-center font-body text-sm font-medium transition
                           ${
                             active
                               ? 'border-[#795744] bg-[#795744] text-white shadow-xs'
-                              : 'border-[#E7DECE] bg-[#FAF7F2] text-[#173653] hover:border-[#795744]/40 hover:bg-[#F5EFEB]'
+                              : 'border-[#E7DECE] bg-site-bg text-[#173653] hover:border-[#795744]/40 hover:bg-[#F5EFEB]'
                           }
                         `}
                       >
@@ -589,7 +597,7 @@ function ServicePickerField({ value, onChange, options = [], error }) {
   )
 }
 
-function TimePickerField({ value, onChange, selectedDate, error }) {
+function TimePickerField({ value, onChange, selectedDate, error, compact = false }) {
   const [open, setOpen] = useState(false)
   const [mode12, setMode12] = useState(false)
   const rootRef = useRef(null)
@@ -612,20 +620,24 @@ function TimePickerField({ value, onChange, selectedDate, error }) {
 
   return (
     <div ref={rootRef} className="relative">
-      <p className="mb-1.5 font-body text-[14px] font-medium text-gray-600 sm:text-[15px]">Preferred Time</p>
+      {!compact && (
+        <p className="mb-1.5 font-body text-sm font-medium text-gray-600 sm:text-[0.9375rem]">Preferred Time</p>
+      )}
       <button
         ref={buttonRef}
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className={`${fieldClass} ${error ? fieldErrorClass : ''} relative flex w-full cursor-pointer items-center justify-between py-3.5 pl-4 pr-11 text-left`}
+        className={`${fieldClass} ${error ? fieldErrorClass : ''} relative flex w-full cursor-pointer items-center justify-between text-left ${
+          compact ? 'py-2.5 pl-3 pr-8 text-[0.8125rem]' : 'py-3.5 pl-4 pr-11'
+        }`}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-invalid={Boolean(error)}
       >
-        <span className={value ? 'text-[#173653]' : 'text-[#795744]/50'}>
-          {display || 'Select preferred time'}
+        <span className={`truncate ${value ? 'text-[#173653]' : 'text-[#795744]/50'}`}>
+          {display || (compact ? 'Time' : 'Select preferred time')}
         </span>
-        <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2">
+        <span className={`pointer-events-none absolute top-1/2 -translate-y-1/2 ${compact ? 'right-2.5' : 'right-3.5'}`}>
           <IconClock color={MUTED} />
         </span>
       </button>
@@ -655,12 +667,12 @@ function TimePickerField({ value, onChange, selectedDate, error }) {
                 aria-label="Choose preferred time"
               >
                 <div className="flex shrink-0 items-center justify-between border-b border-[#E7DECE] px-3.5 py-3">
-                  <p className="font-body text-[14px] font-semibold text-[#173653]">{dayLabel}</p>
-                  <div className="flex rounded-full bg-[#FAF7F2] border border-[#E7DECE] p-0.5">
+                  <p className="font-body text-sm font-semibold text-[#173653]">{dayLabel}</p>
+                  <div className="flex rounded-full bg-site-bg border border-[#E7DECE] p-0.5">
                     <button
                       type="button"
                       onClick={() => setMode12(true)}
-                      className={`cursor-pointer rounded-full px-2.5 py-1 font-body text-[11px] font-semibold transition ${
+                      className={`cursor-pointer rounded-full px-2.5 py-1 font-body text-[0.6875rem] font-semibold transition ${
                         mode12 ? 'bg-white text-[#795744] shadow-xs' : 'text-[#795744]/70'
                       }`}
                     >
@@ -669,7 +681,7 @@ function TimePickerField({ value, onChange, selectedDate, error }) {
                     <button
                       type="button"
                       onClick={() => setMode12(false)}
-                      className={`cursor-pointer rounded-full px-2.5 py-1 font-body text-[11px] font-semibold transition ${
+                      className={`cursor-pointer rounded-full px-2.5 py-1 font-body text-[0.6875rem] font-semibold transition ${
                         !mode12 ? 'bg-white text-[#795744] shadow-xs' : 'text-[#795744]/70'
                       }`}
                     >
@@ -693,11 +705,11 @@ function TimePickerField({ value, onChange, selectedDate, error }) {
                         }}
                         className={`
                           flex w-full cursor-pointer items-center justify-center rounded-full border px-3 py-2.5
-                          font-body text-[14px] font-medium transition
+                          font-body text-sm font-medium transition
                           ${
                             active
                               ? 'border-[#795744] bg-[#795744] text-white shadow-xs'
-                              : 'border-[#E7DECE] bg-[#FAF7F2] text-[#173653] hover:border-[#795744]/40 hover:bg-[#F5EFEB]'
+                              : 'border-[#E7DECE] bg-site-bg text-[#173653] hover:border-[#795744]/40 hover:bg-[#F5EFEB]'
                           }
                         `}
                       >
@@ -716,9 +728,9 @@ function TimePickerField({ value, onChange, selectedDate, error }) {
 }
 
 /**
- * Book Online popup — calendar date + 30-min time slots
+ * Shared appointment booking form — used by both BookingModal and WelcomeClinic
  */
-export default function BookingModal({ open, onClose }) {
+export function AppointmentForm({ resetTrigger, onSuccess, compact = false, className = 'mt-5 sm:mt-6' }) {
   const { booking } = footerData
 
   const {
@@ -741,22 +753,8 @@ export default function BookingModal({ open, onClose }) {
   const selectedDate = watch('date')
 
   useEffect(() => {
-    if (!open) return undefined
-    const prev = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    const onKey = (e) => {
-      if (e.key === 'Escape') onClose()
-    }
-    window.addEventListener('keydown', onKey)
-    return () => {
-      document.body.style.overflow = prev
-      window.removeEventListener('keydown', onKey)
-    }
-  }, [open, onClose])
-
-  useEffect(() => {
-    if (!open) reset(bookingDefaultValues)
-  }, [open, reset])
+    if (resetTrigger === false) reset(bookingDefaultValues)
+  }, [resetTrigger, reset])
 
   const onValid = () => {
     Swal.fire({
@@ -766,7 +764,7 @@ export default function BookingModal({ open, onClose }) {
       confirmButtonColor: NAVY,
     })
     reset(bookingDefaultValues)
-    onClose()
+    onSuccess?.()
   }
 
   const onInvalid = (formErrors) => {
@@ -779,6 +777,413 @@ export default function BookingModal({ open, onClose }) {
       confirmButtonColor: NAVY,
     })
   }
+
+  const inputPadClass = compact ? 'py-2.5 pl-10 pr-3 text-[0.8125rem]' : 'py-3.5 pl-11 pr-4'
+
+  return (
+    <form
+      onSubmit={handleSubmit(onValid, onInvalid)}
+      className={`flex flex-1 flex-col ${compact ? 'gap-2.5' : 'gap-3.5 sm:gap-4'} ${className}`}
+      noValidate
+    >
+      <label className="block">
+        <span className="relative block">
+          <span className={`pointer-events-none absolute top-1/2 -translate-y-1/2 ${compact ? 'left-3' : 'left-3.5'}`}>
+            <IconUser />
+          </span>
+          <Controller
+            name="name"
+            control={control}
+            render={({ field }) => (
+              <input
+                type="text"
+                inputMode="text"
+                autoComplete="name"
+                placeholder="Full Name"
+                aria-invalid={Boolean(errors.name)}
+                className={`${fieldClass} ${errors.name ? fieldErrorClass : ''} ${inputPadClass}`}
+                value={field.value}
+                onBlur={field.onBlur}
+                ref={field.ref}
+                onChange={(e) => {
+                  const lettersOnly = e.target.value
+                    .replace(/[^A-Za-z\s]/g, '')
+                    .replace(/\s{2,}/g, ' ')
+                  field.onChange(lettersOnly)
+
+                  if (lettersOnly.trim() === '') {
+                    clearErrors('name')
+                  } else {
+                    void trigger('name')
+                  }
+                }}
+                onKeyDown={(e) => {
+                  if (e.ctrlKey || e.metaKey || e.altKey) return
+                  if (e.key.length === 1 && /[^A-Za-z\s]/.test(e.key)) {
+                    e.preventDefault()
+                  }
+                }}
+              />
+            )}
+          />
+        </span>
+        <FieldError message={errors.name?.message} />
+      </label>
+
+      {compact ? (
+        <>
+          {/* Compact Row 2: Phone + Age + Gender */}
+          <div className="grid grid-cols-1 gap-2.5 min-[420px]:grid-cols-[1.4fr_0.55fr_0.85fr]">
+            <label className="block">
+              <span className="relative block">
+                <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2">
+                  <IconPhone color={MUTED} />
+                </span>
+                <Controller
+                  name="phone"
+                  control={control}
+                  render={({ field }) => (
+                    <input
+                      type="tel"
+                      inputMode="numeric"
+                      maxLength={10}
+                      autoComplete="tel"
+                      placeholder="Phone Number"
+                      aria-invalid={Boolean(errors.phone)}
+                      className={`${fieldClass} ${errors.phone ? fieldErrorClass : ''} py-2.5 pl-10 pr-3 text-[0.8125rem]`}
+                      value={field.value}
+                      onBlur={field.onBlur}
+                      ref={field.ref}
+                      onChange={(e) => {
+                        const digitsOnly = e.target.value.replace(/\D/g, '').slice(0, 10)
+                        field.onChange(digitsOnly)
+
+                        if (digitsOnly === '') {
+                          clearErrors('phone')
+                        } else if (!/^[6-9]/.test(digitsOnly)) {
+                          setError('phone', {
+                            type: 'matches',
+                            message: 'Enter a valid 10-digit mobile number (digits only)',
+                          })
+                        } else if (digitsOnly.length === 10) {
+                          void trigger('phone')
+                        } else {
+                          clearErrors('phone')
+                        }
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.ctrlKey || e.metaKey || e.altKey) return
+                        if (e.key.length === 1 && /\D/.test(e.key)) {
+                          e.preventDefault()
+                        }
+                      }}
+                    />
+                  )}
+                />
+              </span>
+              <FieldError message={errors.phone?.message} />
+            </label>
+
+            <label className="relative block">
+              <Controller
+                name="age"
+                control={control}
+                render={({ field }) => (
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={3}
+                    placeholder="Age"
+                    aria-invalid={Boolean(errors.age)}
+                    className={`${fieldClass} ${errors.age ? fieldErrorClass : ''} rounded-xl py-2.5 px-3 text-[0.8125rem]`}
+                    value={field.value}
+                    onBlur={field.onBlur}
+                    ref={field.ref}
+                    onChange={(e) => {
+                      const digitsOnly = e.target.value.replace(/\D/g, '').slice(0, 3)
+                      field.onChange(digitsOnly)
+
+                      if (digitsOnly !== '' && Number(digitsOnly) > 120) {
+                        setError('age', {
+                          type: 'max',
+                          message: 'Age must be 120 or less',
+                        })
+                      } else {
+                        clearErrors('age')
+                      }
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.ctrlKey || e.metaKey || e.altKey) return
+                      if (e.key.length === 1 && /\D/.test(e.key)) {
+                        e.preventDefault()
+                      }
+                    }}
+                  />
+                )}
+              />
+              <FieldError message={errors.age?.message} />
+            </label>
+
+            <Controller
+              name="gender"
+              control={control}
+              render={({ field }) => (
+                <GenderPickerField
+                  compact
+                  value={field.value}
+                  error={errors.gender?.message}
+                  onChange={field.onChange}
+                />
+              )}
+            />
+          </div>
+
+          {/* Compact Row 3: Date | Time | Service (exact 3-picker row from reference) */}
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+            <Controller
+              name="date"
+              control={control}
+              render={({ field }) => (
+                <DatePickerField
+                  compact
+                  value={field.value}
+                  error={errors.date?.message}
+                  onChange={(value) => {
+                    field.onChange(value)
+                    setValue('time', '')
+                  }}
+                />
+              )}
+            />
+            <Controller
+              name="time"
+              control={control}
+              render={({ field }) => (
+                <TimePickerField
+                  compact
+                  value={field.value}
+                  selectedDate={selectedDate}
+                  error={errors.time?.message}
+                  onChange={field.onChange}
+                />
+              )}
+            />
+            <Controller
+              name="service"
+              control={control}
+              render={({ field }) => (
+                <ServicePickerField
+                  compact
+                  value={field.value}
+                  options={booking.services}
+                  error={errors.service?.message}
+                  onChange={field.onChange}
+                />
+              )}
+            />
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="grid grid-cols-1 gap-3.5 min-[380px]:grid-cols-2 sm:gap-4">
+            <label className="relative block">
+              <Controller
+                name="age"
+                control={control}
+                render={({ field }) => (
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={3}
+                    placeholder="Age"
+                    aria-invalid={Boolean(errors.age)}
+                    className={`${fieldClass} ${errors.age ? fieldErrorClass : ''} rounded-xl py-3.5 px-4`}
+                    value={field.value}
+                    onBlur={field.onBlur}
+                    ref={field.ref}
+                    onChange={(e) => {
+                      const digitsOnly = e.target.value.replace(/\D/g, '').slice(0, 3)
+                      field.onChange(digitsOnly)
+
+                      if (digitsOnly !== '' && Number(digitsOnly) > 120) {
+                        setError('age', {
+                          type: 'max',
+                          message: 'Age must be 120 or less',
+                        })
+                      } else {
+                        clearErrors('age')
+                      }
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.ctrlKey || e.metaKey || e.altKey) return
+                      if (e.key.length === 1 && /\D/.test(e.key)) {
+                        e.preventDefault()
+                      }
+                    }}
+                  />
+                )}
+              />
+              <FieldError message={errors.age?.message} />
+            </label>
+            <Controller
+              name="gender"
+              control={control}
+              render={({ field }) => (
+                <GenderPickerField
+                  value={field.value}
+                  error={errors.gender?.message}
+                  onChange={field.onChange}
+                />
+              )}
+            />
+          </div>
+
+          <label className="block">
+            <span className="relative block">
+              <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2">
+                <IconPhone color={MUTED} />
+              </span>
+              <Controller
+                name="phone"
+                control={control}
+                render={({ field }) => (
+                  <input
+                    type="tel"
+                    inputMode="numeric"
+                    maxLength={10}
+                    autoComplete="tel"
+                    placeholder="Phone Number"
+                    aria-invalid={Boolean(errors.phone)}
+                    className={`${fieldClass} ${errors.phone ? fieldErrorClass : ''} py-3.5 pl-11 pr-4`}
+                    value={field.value}
+                    onBlur={field.onBlur}
+                    ref={field.ref}
+                    onChange={(e) => {
+                      const digitsOnly = e.target.value.replace(/\D/g, '').slice(0, 10)
+                      field.onChange(digitsOnly)
+
+                      if (digitsOnly === '') {
+                        clearErrors('phone')
+                      } else if (!/^[6-9]/.test(digitsOnly)) {
+                        setError('phone', {
+                          type: 'matches',
+                          message: 'Enter a valid 10-digit mobile number (digits only)',
+                        })
+                      } else if (digitsOnly.length === 10) {
+                        void trigger('phone')
+                      } else {
+                        clearErrors('phone')
+                      }
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.ctrlKey || e.metaKey || e.altKey) return
+                      if (e.key.length === 1 && /\D/.test(e.key)) {
+                        e.preventDefault()
+                      }
+                    }}
+                  />
+                )}
+              />
+            </span>
+            <FieldError message={errors.phone?.message} />
+          </label>
+
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4">
+            <Controller
+              name="date"
+              control={control}
+              render={({ field }) => (
+                <DatePickerField
+                  value={field.value}
+                  error={errors.date?.message}
+                  onChange={(value) => {
+                    field.onChange(value)
+                    setValue('time', '')
+                  }}
+                />
+              )}
+            />
+            <Controller
+              name="time"
+              control={control}
+              render={({ field }) => (
+                <TimePickerField
+                  value={field.value}
+                  selectedDate={selectedDate}
+                  error={errors.time?.message}
+                  onChange={field.onChange}
+                />
+              )}
+            />
+          </div>
+
+          <Controller
+            name="service"
+            control={control}
+            render={({ field }) => (
+              <ServicePickerField
+                value={field.value}
+                options={booking.services}
+                error={errors.service?.message}
+                onChange={field.onChange}
+              />
+            )}
+          />
+        </>
+      )}
+
+      <label className="block">
+        <span className="relative block">
+          <span className={`pointer-events-none absolute ${compact ? 'left-3 top-2.5' : 'left-3.5 top-3.5'}`}>
+            <IconMsg />
+          </span>
+          <textarea
+            rows={compact ? 2 : 3}
+            placeholder="Tell us about your concern..."
+            aria-invalid={Boolean(errors.message)}
+            className={`${fieldClass} ${errors.message ? fieldErrorClass : ''} resize-none ${
+              compact ? 'py-2.5 pl-10 pr-3 text-[0.8125rem]' : 'py-3.5 pl-11 pr-4'
+            }`}
+            {...register('message')}
+          />
+        </span>
+        <FieldError message={errors.message?.message} />
+      </label>
+
+      <button
+        type="submit"
+        disabled={isSubmitting}
+        className={`
+          type-btn cursor-pointer rounded-xl bg-[#A9C9E5] hover:bg-[#96BEDF] active:bg-[#85AFCF] text-[#173653] font-bold
+          border border-[#92B8D9]/60 transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-70 shadow-sm
+          ${compact ? 'mt-0.5 self-end px-6 py-2.5 text-xs sm:text-sm' : 'mt-1 w-full py-3.5 text-sm sm:mt-2 sm:py-4 sm:text-base'}
+        `}
+      >
+        {isSubmitting ? 'Validating...' : booking.submitLabel}
+      </button>
+    </form>
+  )
+}
+
+/**
+ * Book Online popup — calendar date + 30-min time slots
+ */
+export default function BookingModal({ open, onClose }) {
+  const { booking } = footerData
+
+  useEffect(() => {
+    if (!open) return undefined
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = prev
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [open, onClose])
 
   return (
     <AnimatePresence>
@@ -842,14 +1247,14 @@ export default function BookingModal({ open, onClose }) {
                     "
                   >
                     <div className="flex w-full items-start gap-3.5 sm:gap-4">
-                      <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FAF7F2] border border-[#E7DECE] text-[#795744] sm:h-11 sm:w-11">
+                      <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-site-bg border border-[#E7DECE] text-[#795744] sm:h-11 sm:w-11">
                         <StepIcon type={step.icon} />
                       </span>
                       <div className="min-w-0 flex-1 pt-0.5">
-                        <h3 className="font-display text-[15px] font-semibold tracking-tight text-[#173653] sm:text-[16px]">
+                        <h3 className="font-display text-[0.9375rem] font-semibold tracking-tight text-[#173653] sm:text-base">
                           {step.title}
                         </h3>
-                        <p className="mt-1.5 font-body text-[13px] leading-relaxed text-[#795744]/80 sm:mt-2 sm:text-[14px]">
+                        <p className="mt-1.5 font-body text-[0.8125rem] leading-relaxed text-[#795744]/80 sm:mt-2 sm:text-sm">
                           {step.description}
                         </p>
                       </div>
@@ -866,7 +1271,7 @@ export default function BookingModal({ open, onClose }) {
                 aria-label="Close"
                 className="
                   absolute right-3 top-3 z-20 flex h-9 w-9 cursor-pointer items-center justify-center
-                  rounded-full bg-[#FAF7F2] border border-[#E7DECE] text-[#795744] transition hover:bg-[#795744] hover:text-white
+                  rounded-full bg-site-bg border border-[#E7DECE] text-[#795744] transition hover:bg-[#795744] hover:text-white
                   sm:right-5 sm:top-5 shadow-2xs
                 "
               >
@@ -879,228 +1284,7 @@ export default function BookingModal({ open, onClose }) {
                 {booking.formTitle}
               </h3>
 
-              <form
-                onSubmit={handleSubmit(onValid, onInvalid)}
-                className="mt-5 flex flex-1 flex-col gap-3.5 sm:mt-6 sm:gap-4"
-                noValidate
-              >
-                <label className="block">
-                  <span className="relative block">
-                    <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2">
-                      <IconUser />
-                    </span>
-                    <Controller
-                      name="name"
-                      control={control}
-                      render={({ field }) => (
-                        <input
-                          type="text"
-                          inputMode="text"
-                          autoComplete="name"
-                          placeholder="Full Name"
-                          aria-invalid={Boolean(errors.name)}
-                          className={`${fieldClass} ${errors.name ? fieldErrorClass : ''} py-3.5 pl-11 pr-4`}
-                          value={field.value}
-                          onBlur={field.onBlur}
-                          ref={field.ref}
-                          onChange={(e) => {
-                            const lettersOnly = e.target.value
-                              .replace(/[^A-Za-z\s]/g, '')
-                              .replace(/\s{2,}/g, ' ')
-                            field.onChange(lettersOnly)
-
-                            if (lettersOnly.trim() === '') {
-                              clearErrors('name')
-                            } else {
-                              void trigger('name')
-                            }
-                          }}
-                          onKeyDown={(e) => {
-                            if (e.ctrlKey || e.metaKey || e.altKey) return
-                            if (e.key.length === 1 && /[^A-Za-z\s]/.test(e.key)) {
-                              e.preventDefault()
-                            }
-                          }}
-                        />
-                      )}
-                    />
-                  </span>
-                  <FieldError message={errors.name?.message} />
-                </label>
-
-                <div className="grid grid-cols-1 gap-3.5 min-[380px]:grid-cols-2 sm:gap-4">
-                  <label className="relative block">
-                    <Controller
-                      name="age"
-                      control={control}
-                      render={({ field }) => (
-                        <input
-                          type="text"
-                          inputMode="numeric"
-                          maxLength={3}
-                          placeholder="Age"
-                          aria-invalid={Boolean(errors.age)}
-                          className={`${fieldClass} ${errors.age ? fieldErrorClass : ''} rounded-xl py-3.5 px-4`}
-                          value={field.value}
-                          onBlur={field.onBlur}
-                          ref={field.ref}
-                          onChange={(e) => {
-                            const digitsOnly = e.target.value.replace(/\D/g, '').slice(0, 3)
-                            field.onChange(digitsOnly)
-
-                            if (digitsOnly !== '' && Number(digitsOnly) > 120) {
-                              setError('age', {
-                                type: 'max',
-                                message: 'Age must be 120 or less',
-                              })
-                            } else {
-                              clearErrors('age')
-                            }
-                          }}
-                          onKeyDown={(e) => {
-                            if (e.ctrlKey || e.metaKey || e.altKey) return
-                            if (e.key.length === 1 && /\D/.test(e.key)) {
-                              e.preventDefault()
-                            }
-                          }}
-                        />
-                      )}
-                    />
-                    <FieldError message={errors.age?.message} />
-                  </label>
-                  <Controller
-                    name="gender"
-                    control={control}
-                    render={({ field }) => (
-                      <GenderPickerField
-                        value={field.value}
-                        error={errors.gender?.message}
-                        onChange={field.onChange}
-                      />
-                    )}
-                  />
-                </div>
-
-                <label className="block">
-                  <span className="relative block">
-                    <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2">
-                      <IconPhone color={MUTED} />
-                    </span>
-                    <Controller
-                      name="phone"
-                      control={control}
-                      render={({ field }) => (
-                        <input
-                          type="tel"
-                          inputMode="numeric"
-                          maxLength={10}
-                          autoComplete="tel"
-                          placeholder="Phone Number"
-                          aria-invalid={Boolean(errors.phone)}
-                          className={`${fieldClass} ${errors.phone ? fieldErrorClass : ''} py-3.5 pl-11 pr-4`}
-                          value={field.value}
-                          onBlur={field.onBlur}
-                          ref={field.ref}
-                          onChange={(e) => {
-                            const digitsOnly = e.target.value.replace(/\D/g, '').slice(0, 10)
-                            field.onChange(digitsOnly)
-
-                            if (digitsOnly === '') {
-                              clearErrors('phone')
-                            } else if (!/^[6-9]/.test(digitsOnly)) {
-                              setError('phone', {
-                                type: 'matches',
-                                message: 'Enter a valid 10-digit mobile number (digits only)',
-                              })
-                            } else if (digitsOnly.length === 10) {
-                              void trigger('phone')
-                            } else {
-                              clearErrors('phone')
-                            }
-                          }}
-                          onKeyDown={(e) => {
-                            if (e.ctrlKey || e.metaKey || e.altKey) return
-                            if (e.key.length === 1 && /\D/.test(e.key)) {
-                              e.preventDefault()
-                            }
-                          }}
-                        />
-                      )}
-                    />
-                  </span>
-                  <FieldError message={errors.phone?.message} />
-                </label>
-
-                <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4">
-                  <Controller
-                    name="date"
-                    control={control}
-                    render={({ field }) => (
-                      <DatePickerField
-                        value={field.value}
-                        error={errors.date?.message}
-                        onChange={(value) => {
-                          field.onChange(value)
-                          setValue('time', '')
-                        }}
-                      />
-                    )}
-                  />
-                  <Controller
-                    name="time"
-                    control={control}
-                    render={({ field }) => (
-                      <TimePickerField
-                        value={field.value}
-                        selectedDate={selectedDate}
-                        error={errors.time?.message}
-                        onChange={field.onChange}
-                      />
-                    )}
-                  />
-                </div>
-
-                <Controller
-                  name="service"
-                  control={control}
-                  render={({ field }) => (
-                    <ServicePickerField
-                      value={field.value}
-                      options={booking.services}
-                      error={errors.service?.message}
-                      onChange={field.onChange}
-                    />
-                  )}
-                />
-
-                <label className="block">
-                  <span className="relative block">
-                    <span className="pointer-events-none absolute left-3.5 top-3.5">
-                      <IconMsg />
-                    </span>
-                    <textarea
-                      rows={3}
-                      placeholder="Tell us about your concern..."
-                      aria-invalid={Boolean(errors.message)}
-                      className={`${fieldClass} ${errors.message ? fieldErrorClass : ''} resize-none py-3.5 pl-11 pr-4`}
-                      {...register('message')}
-                    />
-                  </span>
-                  <FieldError message={errors.message?.message} />
-                </label>
-
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="
-                    type-btn mt-1 w-full cursor-pointer rounded-xl bg-[#A9C9E5] hover:bg-[#96BEDF] active:bg-[#85AFCF] py-3.5 text-[#173653] font-bold text-sm sm:text-base
-                    border border-[#92B8D9]/60 transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-70 shadow-sm
-                    sm:mt-2 sm:py-4
-                  "
-                >
-                  {isSubmitting ? 'Validating...' : booking.submitLabel}
-                </button>
-              </form>
+              <AppointmentForm resetTrigger={open} onSuccess={onClose} className="mt-5 sm:mt-6" />
             </div>
           </motion.div>
         </motion.div>

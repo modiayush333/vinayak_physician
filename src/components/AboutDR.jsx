@@ -12,7 +12,7 @@ export default function AboutDR() {
     <section
       ref={sectionRef}
       id="about-dr"
-      className="relative w-full bg-[#FAF7F2] py-16 sm:py-20 lg:pt-24 text-[#173653] overflow-hidden transition-colors duration-300"
+      className="relative w-full bg-site-bg py-16 sm:py-20 lg:pt-0 text-[#173653] overflow-hidden transition-colors duration-300"
     >
       {/* Container: container mx-auto px-5 sm:px-10 lg:px-10 2xl:px-0 (no max-w on section tag) */}
       <div className="container mx-auto px-5 sm:px-10 lg:px-10 2xl:px-0 relative z-10 text-center">

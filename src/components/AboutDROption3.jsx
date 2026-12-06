@@ -33,7 +33,7 @@ export default function AboutDROption3() {
     <section
       ref={sectionRef}
       id="about-dr-option-3"
-      className="relative w-full bg-[#FAF7F2] py-16 sm:py-20 lg:pt-20 text-[#173653] overflow-hidden transition-colors duration-300"
+      className="relative w-full bg-site-bg py-16 sm:py-20 lg:pt-20 text-[#173653] overflow-hidden transition-colors duration-300"
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
 
@@ -109,7 +109,7 @@ export default function AboutDROption3() {
                   >
                     Dr. Ronak Modi
                   </h3>
-                  <p className="text-xs sm:text-[13px] text-white/90 font-normal mt-1.5 tracking-wide">
+                  <p className="text-xs sm:text-[0.8125rem] text-white/90 font-normal mt-1.5 tracking-wide">
                     Consultant Physician &amp; Critical Care Specialist
                   </p>
                 </div>

@@ -42,7 +42,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative w-full bg-[#FAF7F2] pt-24 sm:pt-28 lg:pt-32 pb-0 sm:pb-0 lg:pb-0 text-[#173653] overflow-hidden transition-colors duration-300"
+      className="relative w-full bg-site-bg pt-24 sm:pt-28 lg:pt-32 pb-0 sm:pb-0 lg:pb-0 text-[#173653] overflow-hidden transition-colors duration-300"
     >
       {/* Section Container: Full width with exact reference side margins (px-4 sm:px-6 lg:px-8 xl:px-10, max-w-[1600px]) */}
       <div className="w-full mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
@@ -228,7 +228,7 @@ export default function Hero() {
           </div>
 
           {/* ============================================================ */}
-          {/* 2.2 INVERTED CUTOUT ARCH (Seamless Inverted Arch in #FAF7F2) */}
+          {/* 2.2 INVERTED CUTOUT ARCH (Seamless Inverted Arch in #FFFFFF) */}
           {/* ============================================================ */}
           {/* Bottom Card Border Left Wing (meets the arch seamlessly) */}
           <div className="absolute bottom-0 left-0 right-[calc(50%+160px)] min-[420px]:right-[calc(50%+180px)] sm:right-[calc(50%+220px)] lg:right-[calc(50%+255px)] xl:right-[calc(50%+275px)] border-b border-[#E7DECE]/80 pointer-events-none z-20" />
@@ -236,16 +236,16 @@ export default function Hero() {
           {/* Bottom Card Border Right Wing (meets the arch seamlessly) */}
           <div className="absolute bottom-0 right-0 left-[calc(50%+160px)] min-[420px]:left-[calc(50%+180px)] sm:left-[calc(50%+220px)] lg:left-[calc(50%+255px)] xl:left-[calc(50%+275px)] border-b border-[#E7DECE]/80 pointer-events-none z-20" />
 
-          {/* Smooth Continuous Arch Cutout in #FAF7F2 (Seamless blend into page background) */}
+          {/* Smooth Continuous Arch Cutout in #FFFFFF (Seamless blend into page background) */}
           <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[340px] min-[420px]:w-[380px] sm:w-[450px] lg:w-[520px] xl:w-[560px] h-[88px] sm:h-[102px] lg:h-[118px] xl:h-[128px] z-20 pointer-events-none select-none">
             <svg
               viewBox="0 0 500 120"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
-              className="w-full h-full text-[#FAF7F2]"
+              className="w-full h-full text-site-bg"
               preserveAspectRatio="none"
             >
-              {/* Seamless arch cutout fill matching #FAF7F2 section background */}
+              {/* Seamless arch cutout fill matching #FFFFFF section background */}
               <path
                 d="M 0,120 C 100,120 160,14 250,14 C 340,14 400,120 500,120 L 500,126 L 0,126 Z"
                 fill="currentColor"

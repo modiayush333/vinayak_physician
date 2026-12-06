@@ -131,7 +131,7 @@ export default function Facilities() {
     <section
       ref={sectionRef}
       id="facilities"
-      className="relative w-full overflow-hidden bg-[#FAF7F2] py-16 sm:py-20 lg:pb-20 text-[#173653] transition-colors duration-300"
+      className="relative w-full overflow-hidden bg-site-bg py-16 sm:py-20 lg:pb-20 text-[#173653] transition-colors duration-300"
     >
       {/* Container: container mx-auto px-5 sm:px-10 lg:px-10 2xl:px-0 (no max-w on section tag) */}
       <div className="container mx-auto px-5 sm:px-10 lg:px-10 2xl:px-0 relative z-10">
@@ -393,7 +393,7 @@ export default function Facilities() {
                 type="button"
                 onClick={() => scrollByAmount(-200)}
                 aria-label="Scroll left"
-                className="w-7 h-7 rounded-full bg-[#FAF7F2] border border-[#E7DECE] text-[#173653] flex items-center justify-center active:scale-95 transition-transform"
+                className="w-7 h-7 rounded-full bg-site-bg border border-[#E7DECE] text-[#173653] flex items-center justify-center active:scale-95 transition-transform"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
               </button>
@@ -401,7 +401,7 @@ export default function Facilities() {
                 type="button"
                 onClick={() => scrollByAmount(200)}
                 aria-label="Scroll right"
-                className="w-7 h-7 rounded-full bg-[#FAF7F2] border border-[#E7DECE] text-[#173653] flex items-center justify-center active:scale-95 transition-transform"
+                className="w-7 h-7 rounded-full bg-site-bg border border-[#E7DECE] text-[#173653] flex items-center justify-center active:scale-95 transition-transform"
               >
                 <ChevronRight className="w-3.5 h-3.5" />
               </button>
@@ -430,7 +430,7 @@ export default function Facilities() {
               exit={{ scale: 0.92, opacity: 0 }}
               transition={{ duration: 0.3, ease: EASE }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-2xl w-full bg-[#FAF7F2] rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/40 overflow-hidden"
+              className="relative max-w-2xl w-full bg-site-bg rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/40 overflow-hidden"
             >
               {/* Close Button */}
               <button
@@ -594,7 +594,7 @@ export function PreviousFacilities() {
             className="lg:col-span-7 flex flex-col h-[400px] min-[420px]:h-[440px] sm:h-[480px] lg:h-[495px]"
           >
             <div className="relative w-full h-full rounded-2xl sm:rounded-3xl bg-white border border-[#E7DECE] shadow-[0_16px_40px_rgba(23,54,83,0.06)] p-4 sm:p-5 flex flex-col justify-between overflow-hidden">
-              <div className="relative w-full flex-1 rounded-xl sm:rounded-2xl bg-[#FAF7F2] border border-[#E7DECE]/50 flex items-center justify-center p-4 sm:p-6 min-h-0 overflow-hidden">
+              <div className="relative w-full flex-1 rounded-xl sm:rounded-2xl bg-site-bg border border-[#E7DECE]/50 flex items-center justify-center p-4 sm:p-6 min-h-0 overflow-hidden">
                 <span className="absolute top-3 left-3 sm:top-4 sm:left-4 z-20 px-3 py-1 rounded-full bg-[#EFE7DC] border border-[#E7DECE] text-xs font-semibold text-[#173653] shadow-xs">
                   {activeItem.category}
                 </span>

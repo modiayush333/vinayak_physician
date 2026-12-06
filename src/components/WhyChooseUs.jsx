@@ -1,16 +1,14 @@
-import { useState, useRef, useCallback } from 'react'
+import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import {
   Star,
-  Sparkles,
   Calendar,
-  MoveHorizontal,
+  CalendarCheck,
 } from 'lucide-react'
 import { openBookingModal } from './BookingModal'
 
 // Image assets
-import step1Consultation from '../assets/Images/Process/step1.webp'
-import step4Recovery from '../assets/Images/Process/step4.webp'
+import personalizedCareImg from '../assets/Images/personalized_care_card.webp'
 import patientDoctorHands from '../assets/Images/patient_doctor_hands.webp'
 import patientAmitAvatar from '../assets/Images/patient_amit_avatar.webp'
 import patientHeadlineAvatar from '../assets/Images/headline_patient_avatar.webp'
@@ -80,43 +78,11 @@ export default function WhyChooseUs() {
   const sectionRef = useRef(null)
   const inView = useInView(sectionRef, { once: true, amount: 0.12 })
 
-  // Interactive Before/After recovery slider state (0% to 100% full range)
-  const [sliderPos, setSliderPos] = useState(50)
-  const [isDragging, setIsDragging] = useState(false)
-  const sliderContainerRef = useRef(null)
-
-  const updateSliderFromClientX = useCallback((clientX) => {
-    if (!sliderContainerRef.current) return
-    const rect = sliderContainerRef.current.getBoundingClientRect()
-    if (!rect.width) return
-    const x = clientX - rect.left
-    const percent = Math.max(0, Math.min(100, (x / rect.width) * 100))
-    setSliderPos(percent)
-  }, [])
-
-  const handlePointerDown = (e) => {
-    e.currentTarget.setPointerCapture?.(e.pointerId)
-    setIsDragging(true)
-    updateSliderFromClientX(e.clientX)
-  }
-
-  const handlePointerMove = (e) => {
-    if (!isDragging) return
-    updateSliderFromClientX(e.clientX)
-  }
-
-  const handlePointerUp = (e) => {
-    if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
-      e.currentTarget.releasePointerCapture(e.pointerId)
-    }
-    setIsDragging(false)
-  }
-
   return (
     <section
       ref={sectionRef}
       id="why-choose-us"
-      className="relative w-full bg-[#FAF7F2] py-16 sm:py-20 lg:pb-20 text-[#173653] overflow-hidden transition-colors duration-300"
+      className="relative w-full bg-site-bg py-16 sm:py-20 lg:pb-20 text-[#173653] overflow-hidden transition-colors duration-300"
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-10 2xl:px-0 relative z-10 max-w-[1440px]">
         {/* ============================================================== */}
@@ -158,130 +124,76 @@ export default function WhyChooseUs() {
           {/* ============================================================ */}
           <div className="flex flex-col gap-5 md:contents lg:flex lg:flex-col lg:gap-6 lg:h-full">
 
-            {/* 1.1 BEFORE / AFTER RECOVERY SLIDER CARD */}
+            {/* 1.1 PERSONALIZED CARE CARD */}
             <motion.div
               initial={{ opacity: 0, y: 25 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.65, delay: 0.1, ease: EASE }}
-              ref={sliderContainerRef}
-              onPointerDown={handlePointerDown}
-              onPointerMove={handlePointerMove}
-              onPointerUp={handlePointerUp}
-              onPointerCancel={handlePointerUp}
-              className="relative w-full h-[400px] sm:h-[420px] lg:h-[430px] rounded-3xl overflow-hidden bg-[#F2ECE3] border border-[#E7DECE] shadow-xs cursor-ew-resize select-none touch-none group shrink-0 md:col-start-1 md:row-start-1"
+              className="relative w-full h-[400px] sm:h-[420px] lg:h-[430px] rounded-3xl overflow-hidden bg-[#F2ECE3] border border-[#E7DECE] shadow-xs select-none group shrink-0 md:col-start-1 md:row-start-1"
             >
-              {/* "After" Layer (Base / Underneath Image - Smiling Recovered Patient) */}
-              <div className="absolute inset-0 w-full h-full pointer-events-none">
-                <img
-                  src={step4Recovery}
-                  alt="After Treatment - Healthy Patient Recovery"
-                  className="w-full h-full object-cover object-center pointer-events-none select-none"
-                  loading="lazy"
-                  draggable={false}
-                />
-              </div>
-
-              {/* "Before" Layer (GPU-composited clip-path for full 0%-100% butter-smooth swipe) */}
-              <div
-                className="absolute inset-0 w-full h-full pointer-events-none will-change-[clip-path]"
-                style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
-              >
-                <img
-                  src={step1Consultation}
-                  alt="Before Treatment - Initial Evaluation"
-                  className="w-full h-full object-cover object-center pointer-events-none select-none"
-                  loading="lazy"
-                  draggable={false}
-                />
-              </div>
+              <img
+                src={personalizedCareImg}
+                alt="Personalized Care. Better Health. — Doctor consultation at Vinayak Heart Medicare"
+                className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 pointer-events-none select-none"
+                loading="lazy"
+                draggable={false}
+              />
 
               {/* Subtle bottom shadow vignette for high text legibility */}
               <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/75 via-black/35 to-transparent pointer-events-none" />
 
-              {/* Badges on Top Corners */}
-              <div className="absolute top-4 left-4 z-20">
-                <span className="px-3 py-1 rounded-full bg-black/45 backdrop-blur-md text-[0.7rem] sm:text-xs font-semibold text-white border border-white/20 shadow-xs">
-                  Before
-                </span>
-              </div>
-              <div className="absolute top-4 right-4 z-20">
-                <span className="px-3 py-1 rounded-full bg-white/75 backdrop-blur-md text-[0.7rem] sm:text-xs font-semibold text-[#173653] border border-white/80 shadow-xs">
-                  After
-                </span>
-              </div>
-
-              {/* Interactive Divider Line with Circular Slider Handle */}
-              <div
-                className="absolute top-0 bottom-0 w-0.5 bg-white shadow-[0_0_10px_rgba(0,0,0,0.35)] z-20 pointer-events-none will-change-[left]"
-                style={{ left: `${sliderPos}%` }}
-              >
-                <div
-                  className={`absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white text-[#173653] shadow-lg flex items-center justify-center border border-[#E7DECE] cursor-ew-resize transition-transform duration-150 ${
-                    isDragging ? 'scale-110' : ''
-                  }`}
-                >
-                  <MoveHorizontal className="w-4 h-4 text-[#173653]" />
-                </div>
-              </div>
-
-              {/* Bottom Card Copy: Real results, real patients */}
+              {/* Bottom Card Copy */}
               <div className="absolute bottom-5 left-5 right-5 z-20 text-white pointer-events-none">
                 <h3
                   className="font-serif text-xl sm:text-2xl font-normal leading-tight drop-shadow-sm"
                   style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                 >
-                  Real results, real patients
+                  Personalized Care. Better Health.
                 </h3>
-                <div className="flex flex-wrap items-center gap-2 mt-2">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-md text-[0.68rem] sm:text-sm lg:text-xs font-medium text-white border border-white/25">
-                    <Calendar className="w-3 h-3" />
-                    <span>12 Weeks</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-md text-[0.68rem] sm:text-sm lg:text-xs font-medium text-white border border-white/25">
-                    <Sparkles className="w-3 h-3" />
-                    <span>Cardiac Rehabilitation</span>
-                  </span>
-                </div>
               </div>
             </motion.div>
 
-            {/* 1.2 COMPLIMENTARY EVALUATION CARD (Task 5: FREE badge and button are comfortably close, not far!) */}
+            {/* 1.2 ONLINE APPOINTMENT BOOKING CARD */}
             <motion.div
               initial={{ opacity: 0, y: 25 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.65, delay: 0.18, ease: EASE }}
               className="relative p-6 sm:p-7 rounded-3xl bg-[#F5EFEB] border border-[#E7DECE] text-center flex flex-col items-center justify-center gap-3 sm:gap-3.5 shadow-xs flex-1 min-h-[220px] md:col-start-2 md:row-start-1"
             >
-              {/* Top FREE Tag Badge */}
-              <span className="inline-block px-3.5 py-1 rounded-full bg-white border border-[#E7DECE] text-[0.68rem] sm:text-sm lg:text-xs font-bold text-[#795744] uppercase tracking-wider shadow-xs">
-                Free
-              </span>
+              {/* Top Circular Calendar Icon */}
+              <div className="w-12 h-12 rounded-full bg-[#EFE7DC] border border-[#E7DECE] flex items-center justify-center text-[#795744] shadow-2xs">
+                <CalendarCheck className="w-5 h-5 stroke-[1.8]" />
+              </div>
 
-              {/* Subtitle & Title */}
+              {/* Eyebrow, Title & Subtitle */}
               <div>
-                <span className="block text-[0.72rem] sm:text-sm lg:text-xs font-medium text-[#795744] uppercase tracking-widest mb-1">
-                  Complimentary
+                <span className="block text-[0.72rem] sm:text-sm lg:text-xs font-medium text-[#795744] uppercase tracking-widest mb-1.5">
+                  Online Appointment Booking
                 </span>
                 <h3
                   className="font-serif text-xl sm:text-3xl lg:text-2xl text-[#173653] font-normal leading-tight"
                   style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                 >
-                  Cardiac &amp; Health Analysis
+                  Your Health, On Your Schedule
                 </h3>
-                <p className="text-xs sm:text-lg lg:text-sm text-[#795744] mt-1 font-normal">
-                  Expert physician evaluation at no cost
+                <p className="text-xs sm:text-base lg:text-sm text-[#795744] mt-1.5 font-normal">
+                  Book your doctor consultation online at a date and time convenient for you.
                 </p>
               </div>
 
-              {/* Book Now Button (Comfortably close to content) */}
+              {/* Book an Appointment Button */}
               <button
                 type="button"
                 onClick={openBookingModal}
                 className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-[#795744] hover:bg-[#624433] text-white text-xs sm:text-base lg:text-sm font-semibold shadow-sm transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer mt-0.5"
               >
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Book now</span>
+                <Calendar className="w-3.5 h-3.5" />
+                <span>Book an Appointment</span>
               </button>
+
+              <span className="text-[0.72rem] sm:text-xs text-[#795744]/85 font-normal">
+                Simple &middot; Convenient &middot; Hassle-free
+              </span>
             </motion.div>
 
           </div>
