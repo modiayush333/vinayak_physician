@@ -3,7 +3,7 @@ import { motion, useInView } from 'framer-motion'
 import {
   Ambulance,
   Stethoscope,
-  PhoneCall,
+  Headset,
   CalendarCheck,
   Calendar,
 } from 'lucide-react'
@@ -31,7 +31,7 @@ const CLINIC_FEATURES = [
     title: '24/7 Support',
     description:
       'Dedicated nursing care, continuous vitals monitoring, and round-the-clock medical assistance.',
-    icon: PhoneCall,
+    icon: Headset,
   },
   {
     id: 'appointment',
@@ -84,7 +84,7 @@ export default function WelcomeClinic() {
         {/* ============================================================== */}
         <div className="grid grid-cols-1 lg:grid-cols-[1.28fr_0.95fr] gap-5 lg:gap-6 items-center">
           {/* LEFT: 2x2 Feature Cards Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 lg:gap-6">
             {CLINIC_FEATURES.map((item, idx) => {
               const Icon = item.icon
               return (
@@ -93,23 +93,22 @@ export default function WelcomeClinic() {
                   initial={{ opacity: 0, y: 22 }}
                   animate={inView ? { opacity: 1, y: 0 } : {}}
                   transition={{ duration: 0.6, delay: 0.1 + idx * 0.06, ease: EASE }}
-                  className="rounded-3xl bg-[#F5EFEB] border border-[#E7DECE] p-4 sm:p-5 lg:p-6 shadow-xs flex items-start gap-3.5 hover:shadow-md hover:border-[#795744]/35 transition-all duration-300"
+                  className="rounded-[1.25rem] sm:rounded-3xl bg-[#F8FAFC] border border-[#E2E8F0] p-5 sm:p-6 lg:p-7 shadow-[0_2px_14px_rgba(15,36,56,0.03)] flex items-start gap-4 sm:gap-4.5 hover:bg-white hover:border-[#CBD8E6] hover:shadow-[0_8px_24px_rgba(15,36,56,0.06)] transition-all duration-300"
                 >
                   {/* Icon Container */}
-                  <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white border border-[#E7DECE] flex items-center justify-center text-[#173653] shrink-0 shadow-2xs">
-                    <Icon className="w-5 h-5 stroke-[1.8]" />
+                  <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#EBF2F8] flex items-center justify-center text-[#35668F] shrink-0">
+                    <Icon className="w-5 h-5 sm:w-[1.35rem] sm:h-[1.35rem] stroke-[1.75]" />
                   </div>
 
-                  {/* Card Copy with Responsive Typography */}
+                  {/* Card Copy with Responsive Typography (rem / Tailwind classes only) */}
                   <div className="min-w-0 flex-1">
                     <h3
-                      className="font-serif text-base sm:text-lg lg:text-xl text-[#173653] font-normal leading-snug tracking-tight"
+                      className="font-serif text-[1.125rem] sm:text-[1.2rem] lg:text-[1.25rem] text-[#0F2438] font-bold leading-snug tracking-tight"
                       style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                     >
                       {item.title}
                     </h3>
-                    <div className="w-7 h-[1.5px] bg-[#E7DECE] my-1.5" aria-hidden="true" />
-                    <p className="text-xs sm:text-[0.8125rem] lg:text-sm text-[#795744]/85 font-normal leading-relaxed">
+                    <p className="mt-1.5 sm:mt-2 text-sm sm:text-[0.9375rem] text-[#2C3E50] font-normal leading-relaxed">
                       {item.description}
                     </p>
                   </div>
